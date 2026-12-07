@@ -1,0 +1,56 @@
+<mxfile host="app.diagrams.net" modified="2026-12-07T11:03:00.000Z" agent="YieldStack" version="24.7.17">
+  <diagram id="ys17-fig1-inversion" name="YS-17 Figure 1: Sovereign Inversion &amp; Fiscal Dominance">
+    <mxGraphModel dx="1420" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="720" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Figure 1: Fiscal Dominance on the Short End (364-Day NTB Inverting +29 bps Above 322-Day OMO) (YS-17)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="60" y="15" width="1080" height="35" as="geometry" />
+        </mxCell>
+        <!-- Left: Monetary Layer -->
+        <mxCell id="mon_box" value="MONETARY POLICY LAYER (CBN)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;fontColor=#1E3A8A;fontSize=12;fontStyle=1;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="60" y="75" width="500" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="mpr" value="Nov 23–24 MPC Hold&#xa;• MPR: 23.00% | SDF Floor: 20.00%&#xa;• Oct 2026 Inflation: ~14.06% (~9% Real Rate)&#xa;• CRR: 45% DMB vs. 16% Merchant Bank" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=12;fillColor=#FFFFFF;strokeColor=#2563EB;fontColor=#0F172A;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="85" y="120" width="450" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="omo" value="Dec 1 CBN OMO Mop-Up (₦2.28 Trillion)&#xa;• 168-Day OMO Stop Rate: 18.14%&#xa;• 322-Day OMO Stop Rate: 16.70%&#xa;• Backdrop: ₦12.26 Trillion Dec OMO Maturities" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=12;fillColor=#FFFFFF;strokeColor=#2563EB;fontColor=#0F172A;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="85" y="230" width="450" height="95" as="geometry" />
+        </mxCell>
+        <!-- Right: Fiscal Layer -->
+        <mxCell id="fis_box" value="FISCAL DEFICIT LAYER (DMO / FEDERAL TREASURY)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontColor=#92400E;fontSize=12;fontStyle=1;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="640" y="75" width="500" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="zero_eb" value="2026 External Borrowing Gap&#xa;• Zero Eurobonds Issued YTD in 2026&#xa;• Entire 2026 Fiscal Deficit Absorbed Domestically&#xa;• Heavy Reliance on Short-End Naira Auctions" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=12;fillColor=#FFFFFF;strokeColor=#D97706;fontColor=#0F172A;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="665" y="120" width="450" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="ntb" value="Dec 2 DMO NTB Auction (₦1.39T Allotted = 164% of ₦850B Offer)&#xa;• 91-Day NTB: 16.29% | 182-Day NTB: 16.35%&#xa;• 364-Day NTB: 16.99% (+39 bps | ~20.45% True Yield)&#xa;• Second Consecutive Auction of Rising Stop Rates" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=12;fillColor=#FFFFFF;strokeColor=#D97706;fontColor=#0F172A;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="665" y="230" width="450" height="95" as="geometry" />
+        </mxCell>
+        <!-- Bottom Impact -->
+        <mxCell id="inv" value="THE SOVEREIGN INVERSION (+29 bps Fiscal Supply Premium)&#xa;364-Day NTB (16.99%) Clears ABOVE 322-Day OMO (16.70%)&#xa;Fiscal Borrowing Needs Override Monetary Easing Signals" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#DC2626;strokeWidth=3;fontColor=#FFFFFF;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="220" y="405" width="760" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="cp" value="Q1 2027 CORPORATE &amp; FINTECH FUNDING FLOOR&#xa;• Risk-Free 364-Day NTB True Yield: ~20.45% (vs. 20.00% SDF Floor)&#xa;• Tier-1 Corporate Commercial Paper Floor: ~23.0%–24.5% | Mid-Market / Fintech Credit CP: ~25.5%–28.0%+&#xa;• Idle Settlement Cash in 0% Accounts Carries ~20% Annualized Opportunity Cost" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=16;fillColor=#F0FDF4;strokeColor=#16A34A;strokeWidth=2;fontColor=#14532D;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="140" y="545" width="920" height="120" as="geometry" />
+        </mxCell>
+        <!-- Edges -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#2563EB;strokeWidth=2;endArrow=classic;" edge="1" source="mpr" target="omo" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#D97706;strokeWidth=2;endArrow=classic;" edge="1" source="zero_eb" target="ntb" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#2563EB;strokeWidth=2;endArrow=classic;" edge="1" source="omo" target="inv" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#D97706;strokeWidth=2;endArrow=classic;" edge="1" source="ntb" target="inv" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#DC2626;strokeWidth=2;endArrow=classic;" edge="1" source="inv" target="cp" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -39,6 +39,7 @@ Rather than covering surface-level consumer fintech news or diplomatic headlines
 /home/okayjosh/yeild stack/
 ├── project.md                      # This master project overview & index
 ├── yield_stack_editorial_crm.csv   # Editorial & content pipeline CRM (published + upcoming editions)
+├── opportunities_grants_jobs_crm.csv # Grants, jobs & fellowships CRM mapped to portfolio assets
 ├── session_logs/                   # Exported Antigravity session transcripts & browser captures
 ├── articles/                       # Publish-ready LinkedIn Newsletter editions & diagrams
 │   └── 2026-11-27_the-velocity-engine-dangote-downstream-financing.md

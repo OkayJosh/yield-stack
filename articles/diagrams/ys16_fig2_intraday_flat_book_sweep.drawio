@@ -1,0 +1,55 @@
+<mxfile host="app.diagrams.net" modified="2026-12-07T11:03:00.000Z" agent="YieldStack" version="24.7.17">
+  <diagram id="ys16-fig2-flat-book" name="YS-16 Figure 2: Intraday Flat-Book &amp; EOD Sweep Architecture">
+    <mxGraphModel dx="1420" dy="640" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="540" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Figure 2: Deterministic Intraday Flat-Book Settlement &amp; Automated EOD Sweep Architecture (YS-16)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="60" y="15" width="1160" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" value="1. B2B Trade Order&#xa;NGN ↔ USD / PAPSS&#xa;Client Submits Instruction" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#0284C7;strokeWidth=2;fontColor=#FFFFFF;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="120" width="175" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" value="2. Pre-Trade Gate&#xa;Approved Foreign MTO?&#xa;KYB + Sanctions + Limits&#xa;(Fail-Closed Whitelist)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;fontColor=#0F172A;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="255" y="120" width="185" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="3. Intraday Matching&#xa;Real-Time Bid/Ask Netting&#xa;08:00–15:30 WAT Window&#xa;(Zero Overnight Credit)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;fontColor=#0F172A;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="480" y="120" width="185" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" value="4. 15:45 WAT Cutoff&#xa;Residual FX &gt; 0?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontColor=#0F172A;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="710" y="102" width="150" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="s5a" value="5a. Automated EOD Sweep&#xa;Auto-RFQ / Dump Residual FX&#xa;to Category 1 Bank Desk&#xa;(16% CRR Merchant / DMB)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=2;fontColor=#7F1D1D;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="685" y="310" width="200" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="s5b" value="5b. Flat-Book Attestation&#xa;Signed Daily Ledger Proof&#xa;(Net FX Position = 0.00)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#16A34A;strokeWidth=2;fontColor=#14532D;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="930" y="120" width="185" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="s6" value="6. Single-Point CBN Report&#xa;Settled via Principal IMTO&#xa;or Category 1 Bank Feed&#xa;(TED/FEM/FPC/PUB/001/007)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#16A34A;strokeWidth=2;fontColor=#FFFFFF;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1155" y="115" width="195" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#0284C7;strokeWidth=2;endArrow=classic;" edge="1" source="s1" target="s2" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#2563EB;strokeWidth=2;endArrow=classic;" edge="1" source="s2" target="s3" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#D97706;strokeWidth=2;endArrow=classic;" edge="1" source="s3" target="s4" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="Yes (&gt; 0)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#DC2626;strokeWidth=2;endArrow=classic;fontSize=10;fontStyle=1;fontColor=#DC2626;" edge="1" source="s4" target="s5a" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="No (= 0)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#16A34A;strokeWidth=2;endArrow=classic;fontSize=10;fontStyle=1;fontColor=#16A34A;" edge="1" source="s4" target="s5b" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#16A34A;strokeWidth=2;endArrow=classic;" edge="1" source="s5a" target="s5b" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#16A34A;strokeWidth=2;endArrow=classic;" edge="1" source="s5b" target="s6" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

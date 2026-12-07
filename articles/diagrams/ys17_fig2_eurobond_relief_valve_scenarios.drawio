@@ -1,0 +1,56 @@
+<mxfile host="app.diagrams.net" modified="2026-12-07T11:03:00.000Z" agent="YieldStack" version="24.7.17">
+  <diagram id="ys17-fig2-relief-valve" name="YS-17 Figure 2: Eurobond Relief Valve &amp; Q1 2027 Scenarios">
+    <mxGraphModel dx="1420" dy="680" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="580" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Figure 2: Q1 2027 Corporate Funding Scenarios &amp; External Capital Stack Relief Valve (YS-17)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="60" y="15" width="1160" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="now" value="Early-Dec 2026 Baseline&#xa;• 364d NTB: 16.99% (&gt; 322d OMO 16.70%)&#xa;• ₦1.39T Allotted (164% of Offer)&#xa;• ₦12.26T Dec OMO Maturities" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=12;fillColor=#0F172A;strokeColor=#0284C7;strokeWidth=2;fontColor=#FFFFFF;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="210" width="250" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="valve" value="Dec 2026 / Jan 2027&#xa;Eurobond Print?&#xa;($7.7B Plan | 5–10 Yr&#xa;7.5%–8.0% Target)" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontColor=#0F172A;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="345" y="185" width="190" height="170" as="geometry" />
+        </mxCell>
+        <!-- Scenario A -->
+        <mxCell id="a1" value="Scenario A: Successful Eurobond&#xa;External USD Inflows Relieve DMO&#xa;Domestic NTB Over-Allotments Drop" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#16A34A;strokeWidth=2;fontColor=#14532D;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="615" y="85" width="265" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" value="Q1/Q2 2027 Yield Normalization&#xa;364d NTB Drops Back Below OMO&#xa;Corporate Commercial Paper Spreads Ease" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#16A34A;strokeColor=#14532D;strokeWidth=2;fontColor=#FFFFFF;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="945" y="85" width="285" height="95" as="geometry" />
+        </mxCell>
+        <!-- Scenario B -->
+        <mxCell id="b1" value="Scenario B: Delayed / Wide Pricing&#xa;DMO Trapped in Domestic Naira Market&#xa;Continued 150%+ NTB Over-Allotments" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=2;fontColor=#7F1D1D;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="615" y="340" width="265" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="b2" value="Persistent Sovereign Crowding-Out&#xa;364d NTB Stays Elevated (~17%+)&#xa;Q1 2027 CP Floor Locked at 23%–28%+" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DC2626;strokeColor=#7F1D1D;strokeWidth=2;fontColor=#FFFFFF;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="945" y="340" width="285" height="95" as="geometry" />
+        </mxCell>
+        <!-- Hedge Playbook -->
+        <mxCell id="hedge" value="CORPORATE &amp; FINTECH TREASURY PLAYBOOK (RESILIENT IN BOTH SCENARIOS)&#xa;1. Shorten CP Tenors (90d–180d) until Eurobond Clears  |  2. Automate Idle-Float Sweeps (20% SDF / 17% NTB)  |  3. Blend Multilateral Trade Guarantees (AfDB 6x Leverage: $20M → $120M BCI Model)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;fontColor=#1E3A8A;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="475" width="1190" height="70" as="geometry" />
+        </mxCell>
+        <!-- Edges -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#0284C7;strokeWidth=2;endArrow=classic;" edge="1" source="now" target="valve" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="Clears 7.5%–8.0%" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#16A34A;strokeWidth=2;endArrow=classic;fontSize=10;fontStyle=1;fontColor=#16A34A;" edge="1" source="valve" target="a1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#16A34A;strokeWidth=2;endArrow=classic;" edge="1" source="a1" target="a2" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="Stalls / Widens" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#DC2626;strokeWidth=2;endArrow=classic;fontSize=10;fontStyle=1;fontColor=#DC2626;" edge="1" source="valve" target="b1" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#DC2626;strokeWidth=2;endArrow=classic;" edge="1" source="b1" target="b2" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;strokeColor=#2563EB;strokeWidth=2;endArrow=classic;" edge="1" source="b2" target="hedge" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

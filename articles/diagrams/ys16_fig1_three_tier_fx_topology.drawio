@@ -1,0 +1,59 @@
+<mxfile host="app.diagrams.net" modified="2026-12-07T11:03:00.000Z" agent="YieldStack" version="24.7.17">
+  <diagram id="ys16-fig1-fx-topology" name="YS-16 Figure 1: Three-Tier FX &amp; B2B Remittance Topology">
+    <mxGraphModel dx="1420" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Figure 1: Post-December 2 CBN Three-Tier FX Dealer &amp; B2B Remittance Topology (YS-16)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="60" y="15" width="1080" height="35" as="geometry" />
+        </mxCell>
+        <!-- Top Offshore Layer -->
+        <mxCell id="off_box" value="OFFSHORE CORRIDORS &amp; REGIONAL RAILS" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=#0F172A;strokeColor=#0284C7;strokeWidth=2;fontColor=#FFFFFF;fontSize=12;fontStyle=1;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="120" y="65" width="960" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="papss" value="Afreximbank PAPSS&#xa;(Explicitly Governed Under CBN 3-Tier FX Regime)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#38BDF8;fontColor=#FFFFFF;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="160" y="102" width="380" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="fmto" value="Foreign MTOs &amp; B2B Senders&#xa;(Prior CBN Approval Mandatory for Onboarding)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#38BDF8;fontColor=#FFFFFF;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="660" y="102" width="380" height="55" as="geometry" />
+        </mxCell>
+        <!-- Left Box: Category 1 Banks -->
+        <mxCell id="cat1_box" value="CATEGORY 1: AUTHORIZED DEALER BANKS&#xa;(Overnight FX Vaults &amp; Wholesale Custody)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=#F0FDF4;strokeColor=#16A34A;strokeWidth=2;fontColor=#14532D;fontSize=12;fontStyle=1;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="220" width="520" height="480" as="geometry" />
+        </mxCell>
+        <mxCell id="mb" value="Licensed Merchant Banks (Wholesale Moat)&#xa;• Share Capital Floor: ₦50 Billion&#xa;• Cash Reserve Requirement (CRR): 16.0% (vs. 45% DMB)&#xa;• Overnight FX Net Open Position: PERMITTED (CBN Limits)&#xa;• Capabilities: FBO Custody, eCCIs, PAPSS Liquidity, Trade Escrow" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=12;fillColor=#FFFFFF;strokeColor=#16A34A;fontColor=#0F172A;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="65" y="285" width="470" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="dmb" value="Commercial Banks / DMBs (Retail &amp; Sponsor Nodes)&#xa;• Share Capital Floor: ₦200B–₦500B&#xa;• Cash Reserve Requirement (CRR): 45.0% (75% Public Sector)&#xa;• Overnight FX Net Open Position: PERMITTED (CBN Limits)&#xa;• Capabilities: Mass NUBAN Rails, SME Sponsor Accounts, FX Settlement" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=12;fillColor=#FFFFFF;strokeColor=#16A34A;fontColor=#0F172A;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="65" y="490" width="470" height="175" as="geometry" />
+        </mxCell>
+        <!-- Right Box: Non-Bank Tiered Dealers & Aggregators -->
+        <mxCell id="nb_box" value="NON-BANK FX DEALERS &amp; B2B AGGREGATORS&#xa;(Flat Intraday Books Only | Legacy Approvals Expire Feb 28, 2027)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;fontColor=#1E3A8A;fontSize=12;fontStyle=1;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="640" y="220" width="520" height="480" as="geometry" />
+        </mxCell>
+        <mxCell id="cat2" value="Category 2 Non-Bank FX Dealer (Upper Tier)&#xa;• Minimum Share Capital: ₦20 Billion&#xa;• Overnight FX Position: STRICTLY PROHIBITED (Zero EOD)&#xa;• Scope: Intraday FX Dealing &amp; PAPSS Routing" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=12;fillColor=#FFFFFF;strokeColor=#2563EB;fontColor=#0F172A;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="665" y="285" width="470" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="cat3" value="Category 3 Non-Bank FX Dealer (Base Tier)&#xa;• Minimum Share Capital: ₦10 Billion&#xa;• Overnight FX Position: STRICTLY PROHIBITED (Zero EOD)&#xa;• Scope: Restricted Intraday FX &amp; PAPSS Routing" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=12;fillColor=#FFFFFF;strokeColor=#2563EB;fontColor=#0F172A;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="665" y="415" width="470" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="imto" value="Circular TED/FEM/FPC/PUB/001/007 (B2B Remittance Stack)&#xa;• Principal IMTO: ₦20M Annual Renewal | Single-Point CBN Reporting&#xa;• Remittance Aggregators &amp; Sub-Agents: ₦10M Annual Renewal&#xa;• Rule: Prior CBN Approval Required Before Onboarding Foreign MTOs" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=12;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#0F172A;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="665" y="545" width="470" height="120" as="geometry" />
+        </mxCell>
+        <!-- Edges -->
+        <mxCell id="e1" value="Approved Corridors (TED/FEM/FPC/PUB/001/007)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#D97706;strokeWidth=2;endArrow=classic;fontSize=10;fontStyle=1;" edge="1" source="fmto" target="nb_box" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="Direct PAPSS Clearing" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#16A34A;strokeWidth=2;endArrow=classic;fontSize=10;fontStyle=1;" edge="1" source="papss" target="cat1_box" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="Mandatory EOD Sweep&#xa;(Zero Overnight FX)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;strokeColor=#DC2626;strokeWidth=2;endArrow=classic;fontSize=10;fontStyle=1;fontColor=#DC2626;" edge="1" source="cat2" target="mb" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="Single-Point Settlement" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#16A34A;strokeWidth=2;endArrow=classic;fontSize=10;fontStyle=1;" edge="1" source="imto" target="dmb" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
