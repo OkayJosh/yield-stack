@@ -4,6 +4,7 @@
 - **Zero Em Dashes (`—`):** Never use em dashes in newsletter headlines, article bodies, figure captions, or LinkedIn newsjacking posts. Use colons, commas, parentheses, or periods instead. Always verify with `grep -n "—" <file>` before finalizing or uploading.
 - **Dual-Audience Clarity:** Keep LinkedIn newsjacking posts short, plain-English, and mobile-scannable (with links in the first comment). When drafting editions from dense macro briefs, keep prose crisp and offer a plain-English/layman edition when requested.
 - **Exclude Distribution Pack from Article Body:** Never paste the `## LinkedIn Distribution Pack` section into the LinkedIn Newsletter article body; keep it strictly for feed announcement posts.
+- **Zero Tech-Stack Leakage in Public Copy:** Never mention hosting providers, databases, email APIs, frameworks, or internal workspace workflows (e.g., Cloudflare, Workers, D1, ZeptoMail, Astro, self-hosted, workspace CRM) in reader-facing UI, headers, footers, subscribe prompts, or subscriber emails. Keep public copy strictly editorial.
 
 ## Visual & Asset Hygiene
 - **Inspect Rendered Diagrams Visually:** After rendering `.drawio` diagrams to PNG, visually inspect every PNG before uploading to verify zero overlapping arrows, clipped labels, or broken text.
