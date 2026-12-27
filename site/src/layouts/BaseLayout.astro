@@ -18,7 +18,7 @@ interface Props {
 const {
   title = `${data.publication.name} | Macro-Fintech Research & Capital Plumbing`,
   description = data.publication.description,
-  ogImage = '/assets/og-card.jpg?v=1',
+  ogImage = '/assets/og-card.jpg?v=2',
   ogImageAlt = 'The Yield Stack: Macro-fintech monographs on capital plumbing, sovereign rails, central banking, and programmable treasury control.',
   ogType = 'website',
   publishedTime = null,
@@ -81,35 +81,6 @@ const structuredData = jsonLd ?? defaultJsonLd;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="author" content={data.publication.author} />
-    <meta
-      name="robots"
-      content={noIndex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1'}
-    />
-    <meta name="theme-color" content="#FAF9F5" />
-    <link rel="canonical" href={canonicalUrl} />
-
-    <!-- Feeds & LLM Discovery -->
-    <link
-      rel="alternate"
-      type="application/rss+xml"
-      title={`${data.publication.name} RSS Feed`}
-      href="/rss.xml"
-    />
-    <link
-      rel="alternate"
-      type="text/plain"
-      title={`${data.publication.name} LLMs Index`}
-      href="/llms.txt"
-    />
-
-    <!-- Icons -->
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
-
-    <!-- OpenGraph (WhatsApp, LinkedIn, Slack, Telegram, Discord, iMessage) -->
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={data.publication.name} />
     <meta property="og:locale" content="en_US" />
@@ -127,8 +98,6 @@ const structuredData = jsonLd ?? defaultJsonLd;
     )}
     {ogType === 'article' && <meta property="article:author" content={data.publication.author} />}
     {ogType === 'article' && section && <meta property="article:section" content={section} />}
-
-    <!-- Twitter / X Cards -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@OkayJoshDev" />
     <meta name="twitter:creator" content="@OkayJoshDev" />
@@ -136,8 +105,29 @@ const structuredData = jsonLd ?? defaultJsonLd;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={fullOgImage} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
-
-    <!-- JSON-LD Structured Data (Google, Bing, Perplexity, AI Search) -->
+    <meta name="author" content={data.publication.author} />
+    <meta
+      name="robots"
+      content={noIndex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1'}
+    />
+    <meta name="theme-color" content="#FAF9F5" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${data.publication.name} RSS Feed`}
+      href="/rss.xml"
+    />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title={`${data.publication.name} LLMs Index`}
+      href="/llms.txt"
+    />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />

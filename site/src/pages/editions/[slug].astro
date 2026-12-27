@@ -31,8 +31,14 @@ const hasMermaidBlock =
   technical.html.includes('class="mermaid"') || Boolean(plain?.html.includes('class="mermaid"'));
 
 const siteOrigin = (Astro.site?.toString() || 'https://yieldstack.etentlabs.com').replace(/\/$/, '');
-const editionUrl = `${siteOrigin}/editions/${edition.slug}`;
-const articleImage = `${siteOrigin}${edition.coverImage || '/assets/og-card.jpg?v=1'}`;
+const editionUrl = `${siteOrigin}/editions/${edition.slug}/`;
+const editionOgMap: Record<string, string> = {
+  'YS-17': '/assets/og-ys-17.jpg?v=2',
+  'YS-16': '/assets/og-ys-16.jpg?v=2',
+  'YS-09': '/assets/og-ys-09.jpg?v=2',
+};
+const editionOgPath = editionOgMap[edition.editionId] || '/assets/og-card.jpg?v=2';
+const articleImage = `${siteOrigin}${editionOgPath}`;
 const articleJsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -80,12 +86,12 @@ const articleJsonLd = {
 <BaseLayout
   title={`${edition.editionId}: ${edition.title} | ${data.publication.name}`}
   description={edition.keyThesis || edition.hook}
-  ogImage={edition.coverImage || '/assets/og-card.jpg?v=1'}
+  ogImage={editionOgPath}
   ogImageAlt={`${edition.editionId}: ${edition.title}`}
   ogType="article"
   publishedTime={edition.publishDate}
   section={edition.pillar}
-  currentPath={`/editions/${edition.slug}`}
+  currentPath={`/editions/${edition.slug}/`}
   jsonLd={articleJsonLd}
 >
   <div class="container">
