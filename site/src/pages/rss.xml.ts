@@ -5,7 +5,7 @@ import { data, getWebEditions } from '../lib/content';
 export const prerender = true;
 
 export function GET(context: APIContext) {
-  const site = context.site ?? new URL('https://yieldstack.workers.dev');
+  const site = context.site ?? new URL('https://yieldstack.etentlabs.com');
   const siteStr = site.toString().replace(/\/$/, '');
   const editions = getWebEditions();
 

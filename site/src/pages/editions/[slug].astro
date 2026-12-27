@@ -29,13 +29,64 @@ const issueNum = String(edition.numericId).padStart(3, '0');
 const { newer, older } = getAdjacentWebEditions(edition.slug);
 const hasMermaidBlock =
   technical.html.includes('class="mermaid"') || Boolean(plain?.html.includes('class="mermaid"'));
+
+const siteOrigin = (Astro.site?.toString() || 'https://yieldstack.etentlabs.com').replace(/\/$/, '');
+const editionUrl = `${siteOrigin}/editions/${edition.slug}`;
+const articleImage = `${siteOrigin}${edition.coverImage || '/assets/og-card.jpg?v=1'}`;
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': `${editionUrl}#article`,
+      mainEntityOfPage: { '@type': 'WebPage', '@id': editionUrl },
+      headline: edition.title,
+      description: edition.keyThesis || edition.hook,
+      image: [articleImage],
+      datePublished: edition.publishDate ? `${edition.publishDate}T09:00:00Z` : undefined,
+      dateModified: edition.publishDate ? `${edition.publishDate}T09:00:00Z` : undefined,
+      articleSection: edition.pillar,
+      wordCount: technical.wordCount,
+      inLanguage: 'en',
+      isAccessibleForFree: true,
+      author: {
+        '@type': 'Person',
+        name: data.publication.author,
+        url: 'https://etentlabs.com/',
+        sameAs: ['https://x.com/OkayJoshDev', 'https://github.com/OkayJosh'],
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: data.publication.name,
+        url: `${siteOrigin}/`,
+        logo: {
+          '@type': 'ImageObject',
+          url: `${siteOrigin}/assets/apple-touch-icon.png`,
+        },
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'The Yield Stack', item: `${siteOrigin}/` },
+        { '@type': 'ListItem', position: 2, name: 'Ledger', item: `${siteOrigin}/archive` },
+        { '@type': 'ListItem', position: 3, name: `${edition.editionId}: ${edition.title}`, item: editionUrl },
+      ],
+    },
+  ],
+};
 ---
 
 <BaseLayout
   title={`${edition.editionId}: ${edition.title} | ${data.publication.name}`}
   description={edition.keyThesis || edition.hook}
-  ogImage={edition.coverImage || undefined}
+  ogImage={edition.coverImage || '/assets/og-card.jpg?v=1'}
+  ogImageAlt={`${edition.editionId}: ${edition.title}`}
+  ogType="article"
+  publishedTime={edition.publishDate}
+  section={edition.pillar}
   currentPath={`/editions/${edition.slug}`}
+  jsonLd={articleJsonLd}
 >
   <div class="container">
     <article class="reader-spread">

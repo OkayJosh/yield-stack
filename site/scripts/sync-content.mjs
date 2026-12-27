@@ -119,6 +119,9 @@ function transformMarkdown(rawMd, { slugByFilename, availableDiagrams, siteBaseU
     return targetSlug ? `](/editions/${targetSlug})` : full;
   });
 
+  // Clean plain Markdown copy for /llms-full.txt (before HTML figure substitution)
+  const rawMarkdown = md.trim();
+
   // 4. Replace Mermaid fenced blocks + figure caption line with responsive figure HTML
   const figures = [];
   const mermaidFigureRegex =
@@ -227,6 +230,7 @@ function transformMarkdown(rawMd, { slugByFilename, availableDiagrams, siteBaseU
 
   return {
     extractedTitle,
+    rawMarkdown,
     html,
     emailHtml,
     headings,

@@ -6,19 +6,72 @@ interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
+  ogImageAlt?: string;
+  ogType?: 'website' | 'article';
+  publishedTime?: string | null;
+  section?: string;
   currentPath?: string;
+  noIndex?: boolean;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
 const {
   title = `${data.publication.name} | Macro-Fintech Research & Capital Plumbing`,
   description = data.publication.description,
-  ogImage,
+  ogImage = '/assets/og-card.jpg?v=1',
+  ogImageAlt = 'The Yield Stack: Macro-fintech monographs on capital plumbing, sovereign rails, central banking, and programmable treasury control.',
+  ogType = 'website',
+  publishedTime = null,
+  section,
   currentPath = '/',
+  noIndex = false,
+  jsonLd,
 } = Astro.props;
 
-const siteOrigin = (Astro.site?.toString() || 'https://yieldstack.workers.dev').replace(/\/$/, '');
-const canonicalUrl = `${siteOrigin}${currentPath}`;
-const fullOgImage = ogImage ? `${siteOrigin}${ogImage}` : undefined;
+const siteOrigin = (Astro.site?.toString() || 'https://yieldstack.etentlabs.com').replace(/\/$/, '');
+const normalizedPath = currentPath === '/' ? '/' : currentPath.replace(/\/+$/, '');
+const canonicalUrl = `${siteOrigin}${normalizedPath}`;
+const fullOgImage = ogImage.startsWith('http') ? ogImage : `${siteOrigin}${ogImage}`;
+const ogImageType = /\.png(\?|$)/i.test(fullOgImage) ? 'image/png' : 'image/jpeg';
+
+const defaultJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${siteOrigin}/#website`,
+      url: `${siteOrigin}/`,
+      name: data.publication.name,
+      description: data.publication.description,
+      inLanguage: 'en',
+      publisher: { '@id': `${siteOrigin}/#author` },
+    },
+    {
+      '@type': 'Periodical',
+      '@id': `${siteOrigin}/#publication`,
+      name: data.publication.name,
+      alternateName: 'Yield Stack',
+      description: `${data.publication.tagline}. ${data.publication.description}`,
+      url: `${siteOrigin}/`,
+      inLanguage: 'en',
+      isAccessibleForFree: true,
+      publisher: { '@id': `${siteOrigin}/#author` },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${siteOrigin}/#author`,
+      name: data.publication.author,
+      url: 'https://etentlabs.com/',
+      sameAs: [
+        'https://x.com/OkayJoshDev',
+        'https://github.com/OkayJosh',
+        'https://etentlabs.com/',
+      ],
+    },
+  ],
+};
+
+const structuredData = jsonLd ?? defaultJsonLd;
 ---
 
 <!doctype html>
@@ -28,24 +81,64 @@ const fullOgImage = ogImage ? `${siteOrigin}${ogImage}` : undefined;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={data.publication.author} />
+    <meta
+      name="robots"
+      content={noIndex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1'}
+    />
+    <meta name="theme-color" content="#FAF9F5" />
     <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Feeds & LLM Discovery -->
     <link
       rel="alternate"
       type="application/rss+xml"
       title={`${data.publication.name} RSS Feed`}
       href="/rss.xml"
     />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title={`${data.publication.name} LLMs Index`}
+      href="/llms.txt"
+    />
 
-    <meta property="og:type" content="website" />
+    <!-- Icons -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+
+    <!-- OpenGraph (WhatsApp, LinkedIn, Slack, Telegram, Discord, iMessage) -->
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={data.publication.name} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalUrl} />
-    {fullOgImage && <meta property="og:image" content={fullOgImage} />}
-    <meta name="twitter:card" content={fullOgImage ? 'summary_large_image' : 'summary'} />
+    <meta property="og:image" content={fullOgImage} />
+    <meta property="og:image:secure_url" content={fullOgImage} />
+    <meta property="og:image:type" content={ogImageType} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    {ogType === 'article' && publishedTime && (
+      <meta property="article:published_time" content={`${publishedTime}T09:00:00Z`} />
+    )}
+    {ogType === 'article' && <meta property="article:author" content={data.publication.author} />}
+    {ogType === 'article' && section && <meta property="article:section" content={section} />}
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@OkayJoshDev" />
+    <meta name="twitter:creator" content="@OkayJoshDev" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    {fullOgImage && <meta name="twitter:image" content={fullOgImage} />}
+    <meta name="twitter:image" content={fullOgImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+
+    <!-- JSON-LD Structured Data (Google, Bing, Perplexity, AI Search) -->
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -118,6 +211,7 @@ const fullOgImage = ogImage ? `${siteOrigin}${ogImage}` : undefined;
             <a href="/archive">Ledger</a>
             <a href="/thesis">Thesis</a>
             <a href="/rss.xml">RSS</a>
+            <a href="/llms.txt">LLMs.txt</a>
             <a href={data.publication.repoUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
         </div>

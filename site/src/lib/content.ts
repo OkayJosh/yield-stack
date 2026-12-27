@@ -13,6 +13,7 @@ export interface EditionHeading {
 
 export interface EditionBody {
   extractedTitle: string;
+  rawMarkdown: string;
   html: string;
   emailHtml: string;
   headings: EditionHeading[];

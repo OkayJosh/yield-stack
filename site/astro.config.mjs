@@ -62,7 +62,7 @@ function patchCloudflareDepScan() {
 }
 
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://yieldstack.workers.dev',
+  site: process.env.SITE_URL || 'https://yieldstack.etentlabs.com',
   output: 'server',
   session: false,
   adapter: cloudflare({

@@ -19,10 +19,10 @@
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --ease: 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  --container: 1320px;
-  --rail: 240px;
-  --gap: 48px;
-  --measure: 64ch;
+  --container: 1520px;
+  --rail: 250px;
+  --gap: 44px;
+  --measure: 70ch;
 }
 
 :root[data-theme='dark'] {
@@ -106,7 +106,7 @@ a {
   width: 100%;
   max-width: var(--container);
   margin: 0 auto;
-  padding: 0 44px;
+  padding: 0 clamp(16px, 2.5vw, 32px);
 }
 
 /* Strict Swiss Top Bar */
@@ -115,7 +115,7 @@ a {
   top: 0;
   z-index: 40;
   background: var(--bg);
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 2px solid var(--rule-strong);
 }
 
 .swiss-header-inner {
@@ -123,8 +123,7 @@ a {
   grid-template-columns: var(--rail) 1fr auto;
   gap: var(--gap);
   align-items: center;
-  padding: 18px 0;
-  border-bottom: 2px solid var(--rule-strong);
+  padding: 16px 0;
 }
 
 .wordmark {
