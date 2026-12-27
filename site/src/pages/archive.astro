@@ -1,0 +1,151 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { data, formatDate, getAllEditions } from '../lib/content';
+
+export const prerender = true;
+
+const editions = getAllEditions();
+const pillars = data.pillars;
+---
+
+<BaseLayout
+  title={`Master Editorial Ledger | ${data.publication.name}`}
+  description="Complete searchable index of The Yield Stack macro-fintech editions across sovereign rails, central banking, trade finance, and programmable treasury."
+  currentPath="/archive"
+>
+  <div class="container">
+    <section class="swiss-section" style="border-bottom: 0;">
+      <aside class="section-rail">
+        <span class="kicker">Index / Catalog</span>
+        <div class="issue-numeral" style="font-size: 3.75rem; margin-bottom: 14px;">
+          {String(editions.length).padStart(3, '0')}
+        </div>
+        <p>
+          Complete chronological index of published and forthcoming editions. Filter by thesis
+          pillar, keyword, or web availability.
+        </p>
+        <div class="meta-ledger">
+          <div class="meta-ledger-row">
+            <span>TOTAL</span>
+            <strong>{editions.length} EDITIONS</strong>
+          </div>
+          <div class="meta-ledger-row">
+            <span>WEB HOSTED</span>
+            <strong>{data.stats.hostedWebEditions} FULL</strong>
+          </div>
+          <div class="meta-ledger-row">
+            <span>PLAIN-ENGLISH</span>
+            <strong>{data.stats.plainEnglishEditions} DUAL</strong>
+          </div>
+        </div>
+      </aside>
+
+      <div>
+        <div class="reader-head" style="margin-bottom: 20px;">
+          <h1 class="reader-title" style="max-width: none;">Master Editorial Ledger</h1>
+          <p class="mono" id="archive-count" style="margin: 0; font-size: 0.76rem; color: var(--ink-muted);">
+            SHOWING {editions.length} OF {editions.length} EDITIONS
+          </p>
+        </div>
+
+        <div class="ledger-controls">
+          <label class="sr-only" for="archive-search">Search editions</label>
+          <input
+            id="archive-search"
+            type="search"
+            class="swiss-input archive-search-input"
+            placeholder="Search CBN, PAPSS, CRR, Dangote, x402..."
+            style="width: 340px;"
+          />
+
+          <label class="sr-only" for="pillar-filter">Filter by pillar</label>
+          <select id="pillar-filter" class="swiss-input archive-pillar-select" style="width: 260px;">
+            <option value="">All Thesis Pillars ({pillars.length})</option>
+            {pillars.map((pillar) => (
+              <option value={pillar}>{pillar}</option>
+            ))}
+          </select>
+
+          <label
+            class="mono"
+            style="display: inline-flex; align-items: center; gap: 8px; font-size: 0.74rem; text-transform: uppercase; cursor: pointer;"
+          >
+            <input type="checkbox" id="hosted-only" style="accent-color: var(--accent);" />
+            Web Editions Only ({data.stats.hostedWebEditions})
+          </label>
+        </div>
+
+        <div id="ledger-list">
+          {editions.map((ed) => (
+            <div
+              class="ledger-row"
+              data-pillar={ed.pillar}
+              data-hosted={ed.hasWebEdition ? '1' : '0'}
+              data-search={`${ed.editionId} ${ed.title} ${ed.pillar} ${ed.keyThesis} ${ed.hook}`.toLowerCase()}
+            >
+              <div class="monograph-id" style="padding-top: 2px;">{ed.editionId}</div>
+              <div>
+                <h2 class="ledger-title">
+                  {ed.hasWebEdition ? (
+                    <a href={`/editions/${ed.slug}`}>{ed.title}</a>
+                  ) : (
+                    <span>{ed.title}</span>
+                  )}
+                </h2>
+                <p class="ledger-thesis">{ed.keyThesis}</p>
+                <div class="monograph-meta" style="margin-top: 6px;">
+                  <span>{formatDate(ed.publishDate)}</span>
+                  {ed.hasPlainEdition && (
+                    <a href={`/editions/${ed.slug}?mode=plain`}>Plain-English Edition</a>
+                  )}
+                </div>
+              </div>
+              <div class="ledger-pillar">{ed.pillar}</div>
+              <div class="ledger-state">
+                {ed.hasWebEdition ? (
+                  <a href={`/editions/${ed.slug}`}>Read &rarr;</a>
+                ) : (
+                  <span>{ed.status}</span>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var searchInput = document.getElementById('archive-search');
+      var pillarSelect = document.getElementById('pillar-filter');
+      var hostedOnly = document.getElementById('hosted-only');
+      var countEl = document.getElementById('archive-count');
+      var rows = Array.from(document.querySelectorAll('#ledger-list .ledger-row'));
+
+      function applyFilters() {
+        var q = (searchInput && searchInput.value ? searchInput.value : '').trim().toLowerCase();
+        var pillar = pillarSelect ? pillarSelect.value : '';
+        var onlyWeb = hostedOnly ? hostedOnly.checked : false;
+        var visible = 0;
+
+        rows.forEach(function (row) {
+          var matchQ = !q || (row.getAttribute('data-search') || '').indexOf(q) !== -1;
+          var matchP = !pillar || row.getAttribute('data-pillar') === pillar;
+          var matchH = !onlyWeb || row.getAttribute('data-hosted') === '1';
+          var show = matchQ && matchP && matchH;
+          row.style.display = show ? '' : 'none';
+          if (show) visible += 1;
+        });
+
+        if (countEl) {
+          countEl.textContent = 'SHOWING ' + visible + ' OF ' + rows.length + ' EDITIONS';
+        }
+      }
+
+      if (searchInput) searchInput.addEventListener('input', applyFilters);
+      if (pillarSelect) pillarSelect.addEventListener('change', applyFilters);
+      if (hostedOnly) hostedOnly.addEventListener('change', applyFilters);
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,97 @@
+---
+import { env } from 'cloudflare:workers';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getWebEditions } from '../lib/content';
+import { buildWelcomeEmail, getSiteUrl, sendEmail } from '../lib/email';
+import { confirmSubscriberByToken } from '../lib/subscribers';
+
+export const prerender = false;
+
+const token = Astro.url.searchParams.get('token') || '';
+let state: 'confirmed' | 'already' | 'invalid' | 'error' = 'invalid';
+let emailAddress = '';
+
+if (token && env.DB) {
+  try {
+    const { subscriber, newlyConfirmed } = await confirmSubscriberByToken(env.DB, token);
+    if (!subscriber) {
+      state = 'invalid';
+    } else {
+      emailAddress = subscriber.email;
+      state = newlyConfirmed ? 'confirmed' : 'already';
+
+      if (newlyConfirmed) {
+        const siteUrl = getSiteUrl(env, Astro.url.origin);
+        const unsubscribeUrl = `${siteUrl}/unsubscribe?token=${encodeURIComponent(subscriber.unsubscribe_token)}`;
+        const latestEdition = getWebEditions()[0];
+        const welcome = buildWelcomeEmail({ siteUrl, latestEdition, unsubscribeUrl });
+        await sendEmail(env, {
+          to: subscriber.email,
+          toName: subscriber.name || undefined,
+          subject: welcome.subject,
+          html: welcome.html,
+          text: welcome.text,
+          unsubscribeUrl,
+        });
+      }
+    }
+  } catch (err) {
+    console.error('[confirm] Error confirming token:', err);
+    state = 'error';
+  }
+}
+---
+
+<BaseLayout title="Subscription Confirmation | The Yield Stack" currentPath="/confirm">
+  <div class="container">
+    <div class="status-panel">
+      {state === 'confirmed' && (
+        <>
+          <span class="kicker" style="color: var(--signal-ok);">Confirmed / Active</span>
+          <h1>Welcome to The Yield Stack</h1>
+          <p style="color: var(--ink-secondary); margin: 0 0 24px;">
+            <strong>{emailAddress}</strong> is now active on the dispatch register. We just sent a
+            welcome note with our latest macro-fintech monograph.
+          </p>
+          <div class="swiss-actions" style="margin-bottom: 0;">
+            <a class="btn-ink" href="/">Read Latest Monograph &rarr;</a>
+            <a class="link-vermilion" href="/rss.xml">RSS Feed</a>
+          </div>
+        </>
+      )}
+
+      {state === 'already' && (
+        <>
+          <span class="kicker">Already Active</span>
+          <h1>Your subscription is already confirmed</h1>
+          <p style="color: var(--ink-secondary); margin: 0 0 24px;">
+            <strong>{emailAddress}</strong> is already active on the dispatch register.
+          </p>
+          <a class="btn-ink" href="/">Browse Editions &rarr;</a>
+        </>
+      )}
+
+      {state === 'invalid' && (
+        <>
+          <span class="kicker">Link Invalid or Expired</span>
+          <h1>We could not verify that token</h1>
+          <p style="color: var(--ink-secondary); margin: 0 0 24px;">
+            The confirmation token may have been replaced by a newer signup request. Re-enter your
+            email on the front page to request a fresh link.
+          </p>
+          <a class="btn-ink" href="/#subscribe">Request Fresh Link &rarr;</a>
+        </>
+      )}
+
+      {state === 'error' && (
+        <>
+          <span class="kicker">Temporary Issue</span>
+          <h1>Could not confirm right now</h1>
+          <p style="color: var(--ink-secondary); margin: 0;">
+            Please refresh this page in a moment to complete confirmation.
+          </p>
+        </>
+      )}
+    </div>
+  </div>
+</BaseLayout>

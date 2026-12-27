@@ -4,25 +4,25 @@
 
 ---
 
-In two earlier editions of *The Yield Stack*, we mapped the structural fault line between wholesale bank custody and B2B fintech orchestration: first showing why mega-infrastructure and institutional clearing require licensed **Merchant Banks** ([*The Investment Banking Infrastructure Blind Spot*](https://www.linkedin.com/pulse/investment-banking-infrastructure-blind-spot-why-project-olatunji-hlgle)), and then mapping how cross-border B2B fintechs sequence licensing and sponsor-bank rails ([*Strategic Implementation Roadmap for Fintechs in Cross-Border Trade*](https://www.linkedin.com/pulse/strategic-implementation-roadmap-fintechs-trade-joshua-olatunji-mmame)).
+Earlier in *The Yield Stack*, I wrote about the split between wholesale bank custody and B2B fintech rails: first looking at why large projects and institutional clearing still depend on licensed **Merchant Banks** ([*The Investment Banking Infrastructure Blind Spot*](https://www.linkedin.com/pulse/investment-banking-infrastructure-blind-spot-why-project-olatunji-hlgle)), and then mapping how cross-border fintechs sequence their licenses and sponsor banks ([*Strategic Implementation Roadmap for Fintechs in Cross-Border Trade*](https://www.linkedin.com/pulse/strategic-implementation-roadmap-fintechs-trade-joshua-olatunji-mmame)).
 
-On December 2, 2026, the Central Bank of Nigeria (CBN) redrew that boundary in permanent ink.
+On December 2, 2026, the Central Bank of Nigeria (CBN) settled that debate for good.
 
-Between November's **₦15 billion** stablecoin capital wall and December 2's **three-tier FX dealer framework** (paired the same day with Circular `TED/FEM/FPC/PUB/001/007` formalizing B2B remittance aggregators), the CBN has ended the era of balance-sheet FX fintech in Nigeria. Non-bank FX dealers now face **₦10 billion to ₦20 billion** in minimum share capital and a **strict ban on holding overnight FX positions**. Existing non-bank cross-border approvals expire on **February 28, 2027**, leaving operators less than 90 days to re-architect their settlement stack.
+First came November's **₦15 billion** capital requirement for stablecoin operators. Then on December 2, the CBN rolled out a **three-tier FX dealer framework** alongside Circular `TED/FEM/FPC/PUB/001/007` for B2B remittance aggregators. Non-bank FX dealers now need **₦10 billion to ₦20 billion** in minimum share capital, and they are banned from holding any foreign currency overnight. Legacy non-bank cross-border approvals expire on **February 28, 2027**. That leaves operators 83 days from today to rewire how they settle money.
 
-Most headlines read this as a compliance crackdown or a capital-raise hurdle. Through a treasury and market-structure lens, it is something far more consequential: **the CBN has legally separated payment orchestration from currency-risk warehousing.**
+A lot of people are treating this as a fundraising problem. It isn't. If you look at the balance-sheet rules, the CBN just broke payment routing apart from currency warehousing.
 
-Non-bank fintechs can still route flows, aggregate B2B demand, and own the customer API. What they can no longer do is sit on an unhedged overnight FX book, warehouse cross-border liquidity float, or treat Pan-African Payment and Settlement System (PAPSS) corridors as a light-touch regulatory arbitrage.
+Fintechs can still own the customer interface, aggregate B2B orders, and run compliance checks. They just can't hold an open FX book overnight anymore, park cross-border float on their own balance sheet, or run Pan-African Payment and Settlement System (PAPSS) corridors outside bank-grade capital rules.
 
 ---
 
-## 1. The December 2 Regulatory Reset: Two Directives, One Architecture
+## 1. Two Directives Dropped on the Same Day
 
-To understand the structural shift, you have to read December 2's two CBN moves together rather than in isolation. They close both the wholesale FX dealing perimeter and the inward B2B remittance aggregation perimeter simultaneously.
+You have to read both December 2 rules together, because one closes the wholesale FX dealing side and the other closes the inward B2B remittance side.
 
-### Directive A: The Three-Tier FX Dealer Framework (Effective December 2, 2026)
+### The Three-Tier FX Dealer Framework (Effective December 2, 2026)
 
-The CBN replaced fragmented non-bank FX permissions with a rigid three-tier hierarchy:
+Instead of patchwork approvals for non-bank FX players, the CBN split the market into three strict categories:
 
 | Tier | Entity Class | Minimum Share Capital | Overnight FX Position | PAPSS & Cross-Border Scope | Transition / Sunset Rule |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -30,21 +30,17 @@ The CBN replaced fragmented non-bank FX permissions with a rigid three-tier hier
 | **Category 2** | **Non-Bank FX Dealers (Upper Tier)** | **₦20 Billion** | **Strictly Prohibited (Zero Overnight)** | Intraday FX dealing and PAPSS-routed flows under CBN tiering | Existing approvals expire **Feb 28, 2027** |
 | **Category 3** | **Non-Bank FX Dealers (Base Tier)** | **₦10 Billion** | **Strictly Prohibited (Zero Overnight)** | Restricted intraday FX dealing and PAPSS-routed flows under CBN tiering | Existing approvals expire **Feb 28, 2027** |
 
-Three structural clauses inside this framework change unit economics immediately:
+The headline number is the ₦10B to ₦20B equity floor, yet the real bite is the **zero-overnight rule**. Both Category 2 and Category 3 dealers have to close out every dollar, euro, pound, or African currency position before the market shuts each afternoon. You cannot sleep with FX on a non-bank balance sheet.
 
-1. **Zero Overnight FX Positions:** Both Category 2 and Category 3 non-bank dealers must flatten their foreign-currency books before daily market close. Any residual USD, EUR, GBP, or African local-currency balance cannot be warehoused overnight on the fintech's own balance sheet.
-2. **PAPSS Subsumed Under Tiering:** Cross-border transactions routed through Afreximbank's **PAPSS** are no longer an unregulated side-door for non-bank orchestrators. They now sit explicitly inside the three-tier FX capital and position-limit regime.
-3. **Hard 83-Day Cliff (February 28, 2027):** Legacy non-bank cross-border approvals terminate on February 28, 2027. Operators that cannot meet the ₦10B–₦20B equity floor (or re-paper onto Category 1 sponsor rails) face an operational halt in Q1 2027.
+Just as big: transactions routed through Afreximbank's **PAPSS** are now explicitly covered by this tiering. For the past two years, several B2B startups treated PAPSS as a lighter regional rail. That loophole is gone. And with existing non-bank cross-border approvals lapsing on **February 28, 2027**, any desk that hasn't either raised the equity or moved onto a Category 1 bank's custody rails risks a hard stop in Q1.
 
-### Directive B: Circular `TED/FEM/FPC/PUB/001/007` (B2B Remittance Aggregators)
+### Circular `TED/FEM/FPC/PUB/001/007` (B2B Remittance Aggregators)
 
-On the exact same day, the CBN formalized the legal structure for **Remittance Aggregators** and **Sub-Agents** routing inward B2B flows from foreign Money Transfer Operators (MTOs) through **Principal International Money Transfer Operators (Principal IMTOs)**:
+The same day, the CBN formalized how **Remittance Aggregators** and **Sub-Agents** route inward B2B flows from foreign Money Transfer Operators (MTOs) through **Principal International Money Transfer Operators (Principal IMTOs)**.
 
-- **Annual Renewal Fee Tiers:** **₦20 million** per year for Principal IMTOs; **₦10 million** per year for Remittance Aggregators and Sub-Agents.
-- **Single-Point Inflow Reporting:** Settling Principal IMTOs carry statutory single-point reporting responsibility to the CBN for all aggregated inward flows, eliminating multi-hop reporting opacity.
-- **Prior CBN Approval for Foreign MTO Onboarding:** Aggregators and Principal IMTOs can no longer plug in new offshore MTO corridors via commercial API agreements alone; every new foreign MTO partner requires prior CBN approval.
+Principal IMTOs now pay a **₦20 million** annual renewal fee, while Remittance Aggregators and Sub-Agents pay **₦10 million** a year. More importantly, the settling Principal IMTO is now the single reporting point to the CBN for all aggregated inflows, so multi-hop reporting gaps disappear. And if an aggregator wants to connect a new offshore MTO partner, a commercial API contract is no longer enough; you need prior CBN sign-off before going live.
 
-To visualize how these two directives reorganize Nigeria's cross-border FX and B2B remittance topology, **Figure 1** maps the post-December 2 institutional hierarchy:
+**Figure 1** shows how the post-December 2 hierarchy actually connects on the ground:
 
 ```mermaid
 flowchart TD
@@ -80,28 +76,24 @@ flowchart TD
 
 ---
 
-## 2. The Balance-Sheet Math: Why Zero-Overnight Breaks Equity Economics
+## 2. Why Zero-Overnight Breaks the Equity Math
 
-On paper, raising **₦10 billion** (Category 3) or **₦20 billion** (Category 2) looks like a straightforward corporate finance exercise. In reality, pairing a ₦10B–₦20B equity floor with a **zero-overnight FX ban** creates a brutal Return on Equity (ROE) trap.
+Raising **₦10 billion** or **₦20 billion** sounds doable if you only look at headline VC rounds. Once you pair that capital lockup with a zero-overnight FX ban, the return on equity falls apart.
 
-Consider the alternative cost of capital in Nigeria today (post-November 23–24 MPC):
+Look at what risk-free Naira pays right now after the November 23–24 MPC hold:
 - **CBN Monetary Policy Rate (MPR):** **23.00%**
 - **Standing Deposit Facility (SDF) Floor:** **20.00%**
-- **364-Day Nigerian Treasury Bill Stop Rate (Dec 2, 2026):** **16.99%**
+- **364-Day Nigerian Treasury Bill Stop Rate (Dec 2, 2026):** **16.99%** (~20.45% true annual yield)
 
-If investors lock **₦20 billion** into a Category 2 non-bank FX dealer, they immediately demand a risk-adjusted equity return well north of the risk-free T-bill curve (typically **25% to 35% ROE**, or **₦5 billion to ₦7 billion** in annual net profit).
+If backers put **₦20 billion** into a Category 2 FX dealer, they won't settle for T-bill returns. They will want **25% to 35% ROE**, which means **₦5 billion to ₦7 billion** in annual net profit.
 
-Historically, cross-border FX fintechs generated high ROE through three revenue engines:
-1. **Intraday FX Spread:** 25–75 bps on B2B corporate conversion.
-2. **Overnight Float & Inventory Arbitrage:** Holding USD or regional currencies across settlement windows (T+1 to T+3) to net bidirectional flows internally and avoid paying bank FX spreads twice.
-3. **Carry on Idle Settlement Balances:** Earning yield on pre-funded liquidity pools across corridors.
+Before December 2, cross-border fintechs made real money in three ways: a 25–75 bps intraday conversion spread, overnight float netting (holding USD or GHS or KES across T+1 to T+3 windows so they could match buyers and sellers internally instead of paying bank spreads twice), and yield earned on idle settlement pools.
 
-The Zero-Overnight Rule eliminates Engine #2 overnight. Without the ability to warehouse currency inventory across T+1 cycles, a Category 2 or Category 3 dealer becomes a **pure intraday agency broker**.
+Banning overnight FX wipes out that second engine completely. Without overnight inventory, a Category 2 or Category 3 desk is just an intraday agency broker.
 
-Let's run the throughput math for a Category 2 dealer holding ₦20 billion in share capital:
-- Suppose the dealer earns a clean **30 bps (0.30%) net margin** after Category 1 liquidity-provider spreads, compliance overhead, and operational costs.
-- To generate **₦5.0 billion** in annual net profit (a 25% ROE floor, barely clearing the 23% MPR), the dealer must clear **₦1.67 trillion** (~$1.0B+ equivalent) in **intraday-matched** annual FX volume without carrying a single dollar of overnight inventory risk.
-- Meanwhile, a licensed **Merchant Bank** (Category 1) sitting at a **₦50 billion** capital floor enjoys a **16% CRR** (versus 45% for commercial banks), can legally hold overnight Net Open Positions within CBN limits, issues electronic Certificates of Capital Importation (eCCIs), custodies wholesale corporate escrow, and earns direct interest income on trade-finance credit lines.
+Run the numbers. Say a Category 2 dealer clears a clean **30 bps (0.30%) net margin** after Category 1 liquidity spreads, compliance, and ops costs. To make **₦5.0 billion** in net profit (a bare-minimum 25% ROE), it has to clear **₦1.67 trillion** (well over $1 billion) in **same-day matched** FX volume every year, with zero overnight inventory cushion.
+
+Now compare that to a licensed **Merchant Bank** (Category 1). Yes, the equity floor is **₦50 billion**, yet the bank runs on a **16% CRR** (commercial banks sit at 45%), legally holds overnight Net Open Positions inside CBN limits, issues electronic Certificates of Capital Importation (eCCIs), custodies corporate escrow, and earns direct interest on trade-finance credit lines.
 
 | Structural Dimension | Category 2 Non-Bank FX Dealer | Category 1 Merchant Bank (e.g., 16% CRR) | B2B Fintech on Cat-1 Sponsor API (Asset-Light) |
 | :--- | :--- | :--- | :--- |
@@ -110,19 +102,17 @@ Let's run the throughput math for a Category 2 dealer holding ₦20 billion in s
 | **Bidirectional Netting Across T+1** | **Broken** (Forced EOD flatten) | **Intact** (Balance-sheet inventory) | **Executed inside Cat-1 FBO Ledger** |
 | **PAPSS Settlement Role** | Intraday routing node | Direct settlement & liquidity custodian | API orchestration + KYC/KYB compliance layer |
 | **Primary Economic Moat** | High-volume intraday brokerage | Wholesale custody, 16% CRR carry, eCCIs, FX NOP | Vertical software lock-in (ERP, TMS, Escrow SDKs) |
-| **ROE Risk Profile (Dec 2026)** | **Capital-heavy, spread-compressed** | **High balance-sheet leverage** | **High capital efficiency (SaaS + bps take-rate)** |
+| **ROE Risk Profile (Dec 2026)** | **Capital-heavy, spread-compressed** | **High balance-sheet balance** | **High capital efficiency (SaaS + bps take-rate)** |
 
-The conclusion is unavoidable: **Category 2 and Category 3 licenses are economically viable only for massive-throughput institutional desks or conglomerates that already move ₦1T+ in predictable intraday trade flows.** For venture-backed B2B fintechs, raising ₦10B–₦20B of dilutive equity just to run a flat intraday book is a strategic dead end.
+That math is blunt. Category 2 and Category 3 licenses only make sense for huge trading houses or conglomerates that already move ₦1T+ in predictable same-day flows. For a venture-backed B2B fintech, raising ₦10B–₦20B just to run a flat daytime book is a trap.
 
 ---
 
-## 3. Architectural Blueprint: The Intraday Flat-Book & Sponsor-Custody Stack
+## 3. Rewiring the Stack Before February 28, 2027
 
-If you are a CTO, founder, or treasury architect facing the **February 28, 2027** expiration cliff, how do you re-engineer your settlement engine?
+If you're a CTO or treasury lead staring at that **February 28, 2027** cutoff, your job over the next 83 days isn't to chase a massive equity round. It's to move overnight currency custody off your own books and enforce hard daily flat-book rules in code.
 
-Whether you capitalize as a Category 2/3 dealer or pivot into a Category 1 sponsor-backed B2B orchestrator (or a Circular `TED/FEM/FPC/PUB/001/007` Remittance Aggregator), your software architecture must enforce **deterministic end-of-day (EOD) position flattening** and **single-point regulatory reporting**.
-
-**Figure 2** illustrates the production settlement architecture required to operate cleanly under the Zero-Overnight Rule and PAPSS tiering:
+**Figure 2** lays out the intraday workflow you need under the new rules:
 
 ```mermaid
 flowchart LR
@@ -136,37 +126,38 @@ flowchart LR
 ```
 *Figure 2: Deterministic Intraday Flat-Book Settlement & Automated EOD Sweep Architecture | editable draw.io file: [`diagrams/ys16_fig2_intraday_flat_book_sweep.drawio`](./diagrams/ys16_fig2_intraday_flat_book_sweep.drawio)*
 
-### Four Engineering Invariants to Build Before February 28, 2027
+Four concrete engineering changes will keep your desk out of trouble once the cutoff hits.
 
-1. **Hard Intraday Cutoff & Automated Liquidity Sweep (15:30–15:45 WAT):** Never rely on manual treasury ops to close FX positions before market cutoff. Encode a hard state-machine invariant: at `T-30 minutes` before the CBN/NFEM close, the matching engine halts new unhedged quotes and fires an automated RFQ/sweep order to a Category 1 liquidity provider (ideally a 16% CRR Merchant Bank desk) to flatten residual currency exposure to exactly zero.
-2. **Ring-Fenced FBO Custodial Sub-Ledgers:** Move all client settlement float out of fintech-owned omnibus accounts and into **Category 1 "For Benefit Of" (FBO) virtual accounts**. This shifts overnight currency custody legally onto the Authorized Dealer Bank's balance sheet while keeping your API in control of real-time ledger allocation and reconciliation.
-3. **MTO Whitelist Registry (Circular `TED/FEM/FPC/PUB/001/007`):** Hard-code an immutable partner registry tied to CBN approval reference IDs. Any API webhook or settlement instruction originating from an unapproved foreign MTO must fail closed at the gateway before touching the Principal IMTO's single-point settlement rail.
-4. **PAPSS Dual-Rail Routing:** Because PAPSS is now inside the three-tier FX framework, structure PAPSS corridors as an **API orchestration layer on top of a Category 1 participating bank**, rather than attempting to hold bilateral African local-currency liquidity pools directly on a non-bank balance sheet.
+First, stop trusting manual ops to close your FX book before 4:00 PM. Build a hard cutoff into your matching engine: at **15:30 WAT**, pause new unhedged quotes; at **15:45 WAT**, fire an automated RFQ or sweep to your Category 1 bank desk (ideally a 16% CRR Merchant Bank) to clear every leftover dollar down to `0.00`. Log a signed end-of-day balance snapshot automatically so you always have audit proof.
+
+Second, get client float out of company-owned omnibus accounts and into **Category 1 "For Benefit Of" (FBO) virtual accounts**. Once the cash sits in a ring-fenced FBO account at an Authorized Dealer Bank, the bank carries the overnight FX custody legally while your software still runs the customer ledger and payouts.
+
+Third, lock down foreign MTO onboarding in code. Under Circular `TED/FEM/FPC/PUB/001/007`, every new offshore MTO needs prior CBN approval. Maintain a strict whitelist table tied to CBN approval IDs so any webhook or transfer from an unapproved partner fails closed before it ever touches your Principal IMTO's single-point report.
+
+Fourth, treat PAPSS as a Category 1 bank integration rather than a standalone wallet pool. Route your B2B API, KYB, and invoicing on top of a participating Category 1 bank instead of trying to hold bilateral African local-currency pools on a non-bank balance sheet.
 
 ---
 
-## 4. The Bigger Picture: Merchant Banks Just Won the Wholesale FX Moat
+## 4. Who Actually Won on December 2
 
-Stepping back, December 2's circulars confirm a thesis *The Yield Stack* has tracked all year: **Nigeria's central bank is deliberately consolidating balance-sheet risk back into heavily capitalized, tightly supervised institutional banks while pushing fintechs into asset-light software orchestration.**
+Put the last six weeks of CBN moves side by side and the pattern is obvious:
+- **November 2026:** ₦15 billion capital wall for stablecoin operators, raising the floor on synthetic-dollar rails.
+- **November 23–24, 2026:** MPR held at **23.00%**, keeping **Merchant Bank CRR at 16.0%** while commercial banks stay pinned at **45.0%**.
+- **December 2, 2026:** **₦10B–₦20B** capital floors and **zero overnight FX** for non-bank dealers, **PAPSS** folded into the tiering, and **₦10M–₦20M** annual fees with single-point Principal IMTO reporting for B2B aggregators.
 
-Look at the two-month sequence:
-- **November 2026:** CBN establishes a **₦15 billion** capital wall for stablecoin operators, raising the cost of synthetic-dollar rails.
-- **November 23–24, 2026:** CBN holds MPR at **23.00%** and keeps **Merchant Bank CRR at 16.0%** versus **45.0%** for commercial banks.
-- **December 2, 2026:** CBN imposes **₦10B–₦20B** capital floors and **zero overnight FX positions** on non-bank FX dealers, folds **PAPSS** into the regime, and locks B2B remittance aggregators into **₦10M–₦20M** annual tiers with **single-point Principal IMTO reporting**.
+Nigeria's market is splitting into two clear halves for 2027.
 
-This creates a clean barbell market structure for 2027:
-- **Left Side of the Barbell (Wholesale Custody & Balance Sheet):** Category 1 Authorized Dealer Banks, led by **16% CRR Merchant Banks**, own overnight FX inventory, PAPSS wholesale settlement liquidity, eCCI issuance, and large-ticket corporate escrow.
-- **Right Side of the Barbell (Vertical Software & Distribution):** Asset-light B2B fintechs win not by pretending to be shadow FX banks, but by building **un-rippable system anchors** (ERP/TMS integrations, automated 3-way invoice matching, KYB orchestration, and programmable escrow workflows) plugged directly into Category 1 wholesale custodians.
+On one side sit **Category 1 Authorized Dealer Banks**, with **16% CRR Merchant Banks** holding the cleanest wholesale edge. They own overnight FX inventory, PAPSS wholesale liquidity, eCCI issuance, and institutional escrow. On the other side sit **asset-light B2B fintechs** that win through sticky vertical software (ERP hooks, TMS webhooks, 3-way invoice matching, KYB workflows) wired directly into Category 1 bank vaults.
 
-The middle ground, lightly capitalized non-bank fintechs warehousing cross-border FX risk overnight, officially expires on **February 28, 2027**.
+The middle ground, lightly capitalized fintechs sleeping on overnight cross-border FX books, shuts down on **February 28, 2027**.
 
 ---
 
 ## Actionable Takeaways
 
-- **For Cross-Border Fintech Founders & CTOs:** Audit your balance sheet against the **February 28, 2027** sunset immediately. Do not raise ₦10B–₦20B in dilutive equity unless your intraday matched throughput clears ₦1T+ annually. Instead, re-paper onto Category 1 Merchant Bank FBO custody, encode automated 15:45 WAT EOD flat-book sweeps, and lock down your foreign MTO approval registry under `TED/FEM/FPC/PUB/001/007`.
-- **For Category 1 Merchant Banks & Wholesale Treasurers:** December 2 just handed you a generational B2B2B custody pipeline. Every cross-border fintech, PAPSS orchestrator, and Principal IMTO now needs an overnight FX warehouse and single-point settlement partner. Package your 16% CRR balance-sheet advantage into developer-grade FBO virtual-account APIs and automated EOD liquidity-sweep desks.
-- **For Corporate CFOs & Importers/Exporters:** Ask your non-bank FX and cross-border payment vendors one blunt question this week: *"What is your Category 1 sponsor bank, and how are you surviving the February 28, 2027 non-bank approval expiration?"* Shift trapped corridor float away from undercapitalized intermediaries before Q1 2027 settlement bottlenecks hit.
+- **Cross-Border Fintech Founders & CTOs:** Check your books against the **February 28, 2027** deadline this week. Don't burn equity raising ₦10B–₦20B unless your same-day matched volume clears ₦1T+ a year. Move float into Category 1 Merchant Bank FBO accounts, ship automated 15:45 WAT flat-book sweeps, and put a hard CBN-approval whitelist in front of every foreign MTO integration.
+- **Category 1 Merchant Banks & Treasury Desks:** December 2 just sent an entire generation of cross-border fintechs and Principal IMTOs looking for an overnight custodian. Package your 16% CRR advantage into clean FBO virtual-account APIs and an automated end-of-day liquidity sweep desk.
+- **Corporate CFOs & Trade Teams:** Ask your non-bank FX vendors one direct question this week: *"Which Category 1 bank holds our float, and how are you surviving the February 28, 2027 cutoff?"* Move trapped corridor balances away from undercapitalized middlemen before Q1 settlement jams start.
 
 ---
 
@@ -188,24 +179,24 @@ The middle ground, lightly capitalized non-bank fintechs warehousing cross-borde
 ## LinkedIn Distribution Pack (Ready to Post)
 
 ### Suggested LinkedIn Post Hook
-> On December 2, the CBN drew a hard architectural line across Nigerian fintech.
+> On December 2, the CBN drew a hard line across Nigerian cross-border fintech.
 >
-> Between November's ₦15B stablecoin capital wall and December 2's three-tier FX dealer framework (₦10B to ₦20B minimum share capital, a strict ban on overnight FX positions, and PAPSS folded directly into the tiering), the era of balance-sheet FX fintech just ended.
+> Between November's ₦15B stablecoin capital wall and December 2's three-tier FX dealer framework (₦10B to ₦20B minimum share capital, a strict ban on overnight FX positions, and PAPSS folded directly into the tiering), balance-sheet FX fintech is over.
 >
 > Existing non-bank cross-border approvals expire on **February 28, 2027**.
 >
-> Most people are reading this as a fundraising hurdle. Run the ROE math and you see the real structural shift:
-> - With MPR at 23% and 364-day T-bills at 16.99%, locking ₦20B into a Category 2 license that cannot hold overnight FX inventory forces you to clear **₦1.67 trillion+** in intraday-matched volume just to earn a 25% ROE.
-> - Meanwhile, Category 1 Merchant Banks sit at a 16% CRR (vs. 45% for commercial banks) and can legally warehouse overnight FX positions, issue eCCIs, and clear PAPSS liquidity.
+> Run the ROE math and you see why this isn't just a fundraising hurdle:
+> - With MPR at 23% and 364-day T-bills at 16.99% (~20.45% true yield), locking ₦20B into a Category 2 license that cannot hold overnight FX forces you to clear **₦1.67 trillion+** in same-day matched volume just to hit a 25% ROE.
+> - Meanwhile, Category 1 Merchant Banks sit at a 16% CRR (vs. 45% for commercial banks) and can legally hold overnight FX positions, issue eCCIs, and clear PAPSS liquidity.
 >
 > In this week's edition of *The Yield Stack*, **The Zero-Overnight Rule**, I break down:
 > 1. How the 3-tier FX framework and Circular `TED/FEM/FPC/PUB/001/007` (₦10M–₦20M B2B remittance aggregator tiers) lock together
 > 2. Why zero-overnight breaks venture-backed FX fintech unit economics
-> 3. The exact intraday flat-book & Category 1 FBO custody architecture CTOs need before February 28, 2027
+> 3. The intraday flat-book & Category 1 FBO custody architecture CTOs need before February 28, 2027
 >
 > Full breakdown and architecture diagrams in the comments 👇
 
 ### 3 Thought-Provoking Discussion Questions
-1. With existing non-bank cross-border approvals expiring on February 28, 2027, how many Nigerian FX fintechs will actually raise ₦10B–₦20B to run flat intraday books versus consolidating behind Category 1 Merchant Bank FBO rails?
+1. With existing non-bank cross-border approvals expiring on February 28, 2027, how many Nigerian FX fintechs will actually raise ₦10B–₦20B to run flat intraday books versus moving onto Category 1 Merchant Bank FBO rails?
 2. Does bringing PAPSS explicitly under the CBN's three-tier FX dealer framework slow down AfCFTA SME adoption, or does bank-grade counterparty resilience finally unlock institutional corporate volume?
 3. If Category 1 banks now hold the legal monopoly on overnight FX warehousing, why haven't more 16% CRR Merchant Banks launched developer-grade FBO and EOD liquidity-sweep APIs for B2B fintechs?

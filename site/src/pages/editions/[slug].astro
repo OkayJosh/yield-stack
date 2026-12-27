@@ -1,0 +1,300 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SubscribeForm from '../../components/SubscribeForm.astro';
+import {
+  data,
+  formatDate,
+  getAdjacentWebEditions,
+  getWebEditions,
+  type Edition,
+} from '../../lib/content';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return getWebEditions().map((edition) => ({
+    params: { slug: edition.slug },
+    props: { edition },
+  }));
+}
+
+interface Props {
+  edition: Edition;
+}
+
+const { edition } = Astro.props;
+const technical = edition.technical!;
+const plain = edition.plain;
+const issueNum = String(edition.numericId).padStart(3, '0');
+const { newer, older } = getAdjacentWebEditions(edition.slug);
+const hasMermaidBlock =
+  technical.html.includes('class="mermaid"') || Boolean(plain?.html.includes('class="mermaid"'));
+---
+
+<BaseLayout
+  title={`${edition.editionId}: ${edition.title} | ${data.publication.name}`}
+  description={edition.keyThesis || edition.hook}
+  ogImage={edition.coverImage || undefined}
+  currentPath={`/editions/${edition.slug}`}
+>
+  <div class="container">
+    <article class="reader-spread">
+      <aside class="reader-rail" aria-label="Edition metadata and contents">
+        <div>
+          <a href="/" class="link-vermilion" style="margin-bottom: 18px; display: inline-block;">
+            &larr; All Editions
+          </a>
+          <span class="kicker">Issue / Monograph</span>
+          <div class="issue-numeral" style="font-size: 3.75rem; margin-bottom: 14px;">
+            {issueNum}
+          </div>
+
+          <div class="meta-ledger">
+            <div class="meta-ledger-row">
+              <span>CODE</span>
+              <strong>{edition.editionId}</strong>
+            </div>
+            <div class="meta-ledger-row">
+              <span>DATE</span>
+              <strong>{formatDate(edition.publishDate)}</strong>
+            </div>
+            <div class="meta-ledger-row">
+              <span>PILLAR</span>
+              <strong>{edition.pillar}</strong>
+            </div>
+            <div class="meta-ledger-row">
+              <span>LENGTH</span>
+              <strong id="reading-time-stamp">{technical.readingTimeMinutes} MIN READ</strong>
+            </div>
+          </div>
+        </div>
+
+        {edition.hasPlainEdition && plain && (
+          <div>
+            <span class="kicker">Reading Register</span>
+            <div class="mode-switch" role="group" aria-label="Switch reading depth">
+              <button
+                type="button"
+                class="mode-tab"
+                data-mode-btn="technical"
+                aria-pressed="true"
+              >
+                01 Technical ({technical.readingTimeMinutes}m)
+              </button>
+              <button
+                type="button"
+                class="mode-tab"
+                data-mode-btn="plain"
+                aria-pressed="false"
+              >
+                02 Plain-English ({plain.readingTimeMinutes}m)
+              </button>
+            </div>
+          </div>
+        )}
+
+        <details class="toc-details" id="toc-details" open>
+          <summary class="kicker toc-summary">Contents</summary>
+          <ol class="toc-list" id="toc-technical">
+            {technical.headings.map((h) => (
+              <li>
+                <a href={`#${h.id}`}>{h.text}</a>
+              </li>
+            ))}
+          </ol>
+          {plain && (
+            <ol class="toc-list" id="toc-plain" hidden>
+              {plain.headings.map((h) => (
+                <li>
+                  <a href={`#${h.id}`}>{h.text}</a>
+                </li>
+              ))}
+            </ol>
+          )}
+        </details>
+      </aside>
+
+      <div>
+        <header class="reader-head">
+          <span class="kicker">{edition.editionId} · {edition.pillar}</span>
+          <h1 class="reader-title" id="edition-heading">{edition.title}</h1>
+          <p class="reader-subtitle">{data.publication.tagline}</p>
+        </header>
+
+        {edition.coverImage && (
+          <figure class="reader-cover">
+            <img
+              src={edition.coverImage}
+              alt={edition.title}
+              width="1280"
+              height="720"
+              decoding="async"
+            />
+          </figure>
+        )}
+
+        <div class="prose" id="body-technical" set:html={technical.html} />
+
+        {plain && (
+          <div class="prose" id="body-plain" hidden set:html={plain.html} />
+        )}
+
+        <div style="margin-top: 48px;">
+          <SubscribeForm
+            id="edition-subscribe"
+            compact={true}
+            label="Next Briefing By Email"
+            copy="Receive full technical dissections and plain-English companions directly by email."
+            source={`edition-${edition.editionId}`}
+          />
+        </div>
+
+        {(newer || older) && (
+          <nav class="adjacent-nav" aria-label="Adjacent editions">
+            <div>
+              {newer && (
+                <a class="adjacent-card" href={`/editions/${newer.slug}`}>
+                  <span class="adjacent-label">&larr; Newer · {newer.editionId}</span>
+                  <strong style="font-family: var(--font-display); font-size: 1.05rem;">
+                    {newer.title}
+                  </strong>
+                </a>
+              )}
+            </div>
+            <div>
+              {older && (
+                <a class="adjacent-card" href={`/editions/${older.slug}`}>
+                  <span class="adjacent-label">Earlier · {older.editionId} &rarr;</span>
+                  <strong style="font-family: var(--font-display); font-size: 1.05rem;">
+                    {older.title}
+                  </strong>
+                </a>
+              )}
+            </div>
+          </nav>
+        )}
+      </div>
+    </article>
+  </div>
+
+  <dialog id="ys-lightbox" class="lightbox" closedby="any" aria-label="Expanded architecture diagram">
+    <div class="lightbox-bar">
+      <span id="lightbox-caption"></span>
+      <button type="button" class="theme-btn" id="lightbox-close">Close [Esc]</button>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+  </dialog>
+
+  <script
+    is:inline
+    define:vars={{
+      hasPlain: Boolean(plain),
+      techTitle: edition.title,
+      plainTitle: plain?.extractedTitle || edition.title,
+      techMin: technical.readingTimeMinutes,
+      plainMin: plain?.readingTimeMinutes || technical.readingTimeMinutes,
+    }}
+  >
+    (function () {
+      var tocDetails = document.getElementById('toc-details');
+      if (tocDetails && window.matchMedia('(max-width: 1020px)').matches) {
+        tocDetails.removeAttribute('open');
+      }
+
+      if (hasPlain) {
+        var techBody = document.getElementById('body-technical');
+        var plainBody = document.getElementById('body-plain');
+        var techToc = document.getElementById('toc-technical');
+        var plainToc = document.getElementById('toc-plain');
+        var headingEl = document.getElementById('edition-heading');
+        var timeEl = document.getElementById('reading-time-stamp');
+        var buttons = document.querySelectorAll('[data-mode-btn]');
+
+        function setMode(mode, updateHistory) {
+          var isPlain = mode === 'plain';
+          if (techBody) techBody.hidden = isPlain;
+          if (plainBody) plainBody.hidden = !isPlain;
+          if (techToc) techToc.hidden = isPlain;
+          if (plainToc) plainToc.hidden = !isPlain;
+          if (headingEl) headingEl.textContent = isPlain ? plainTitle : techTitle;
+          if (timeEl) timeEl.textContent = (isPlain ? plainMin : techMin) + ' MIN READ';
+          buttons.forEach(function (btn) {
+            btn.setAttribute('aria-pressed', btn.getAttribute('data-mode-btn') === mode ? 'true' : 'false');
+          });
+          if (updateHistory) {
+            var u = new URL(window.location.href);
+            if (isPlain) u.searchParams.set('mode', 'plain');
+            else u.searchParams.delete('mode');
+            window.history.replaceState({}, '', u.toString());
+          }
+          if (isPlain && window.__renderMermaidIfNeeded) {
+            window.__renderMermaidIfNeeded();
+          }
+        }
+
+        var params = new URLSearchParams(window.location.search);
+        if (params.get('mode') === 'plain') {
+          setMode('plain', false);
+        }
+
+        buttons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            setMode(btn.getAttribute('data-mode-btn') || 'technical', true);
+          });
+        });
+      }
+
+      var dialog = document.getElementById('ys-lightbox');
+      var imgEl = document.getElementById('lightbox-img');
+      var capEl = document.getElementById('lightbox-caption');
+      var closeBtn = document.getElementById('lightbox-close');
+
+      if (dialog && imgEl && capEl) {
+        document.querySelectorAll('[data-zoom-src]').forEach(function (trigger) {
+          trigger.addEventListener('click', function () {
+            imgEl.src = trigger.getAttribute('data-zoom-src') || '';
+            var cap = trigger.getAttribute('data-zoom-caption') || '';
+            imgEl.alt = cap;
+            capEl.textContent = cap;
+            dialog.showModal();
+          });
+        });
+        if (closeBtn) {
+          closeBtn.addEventListener('click', function () {
+            dialog.close();
+          });
+        }
+        dialog.addEventListener('click', function (e) {
+          if (e.target === dialog) dialog.close();
+        });
+      }
+    })();
+  </script>
+
+  {hasMermaidBlock && (
+    <script is:inline type="module">
+      let mermaidLoaded = false;
+      async function renderMermaid() {
+        const blocks = Array.from(document.querySelectorAll('pre.mermaid')).filter(
+          (el) => !el.closest('[hidden]') && !el.dataset.rendered,
+        );
+        if (blocks.length === 0) return;
+        const { default: mermaid } = await import(
+          'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs'
+        );
+        if (!mermaidLoaded) {
+          mermaid.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'loose' });
+          mermaidLoaded = true;
+        }
+        for (const el of blocks) {
+          el.dataset.rendered = '1';
+        }
+        await mermaid.run({ nodes: blocks });
+      }
+      window.__renderMermaidIfNeeded = renderMermaid;
+      renderMermaid();
+    </script>
+  )}
+</BaseLayout>

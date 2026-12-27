@@ -1,0 +1,133 @@
+---
+interface Props {
+  id?: string;
+  label?: string;
+  copy?: string;
+  source?: string;
+  compact?: boolean;
+}
+
+const {
+  id = 'subscribe',
+  label = 'Dispatch Subscription',
+  copy = 'Macro-fintech briefings delivered directly to your inbox.',
+  source = 'website',
+  compact = false,
+} = Astro.props;
+---
+
+<section
+  id={id}
+  class={compact ? 'dispatch-compact' : 'dispatch-strip'}
+  aria-label="Newsletter subscription"
+>
+  {!compact && <div class="kicker" style="margin-top: 6px;">{label}</div>}
+
+  <form class="dispatch-form-wrap" method="post" action="/api/subscribe" data-ys-subscribe>
+    {compact && <div class="kicker">{label}</div>}
+    <input type="hidden" name="source" value={source} />
+    <div class="sr-only" aria-hidden="true">
+      <label>
+        Website
+        <input type="text" name="company_website" tabindex="-1" autocomplete="off" />
+      </label>
+    </div>
+
+    <div class="dispatch-inline">
+      <p class="dispatch-copy">{copy}</p>
+      <div class="dispatch-controls">
+        <label class="sr-only" for={`email-${id}`}>Email address</label>
+        <input
+          id={`email-${id}`}
+          class="swiss-input"
+          type="email"
+          name="email"
+          required
+          autocomplete="email"
+          placeholder="treasury@institution.com"
+        />
+        <button type="submit" class="btn-vermilion" data-submit-btn>
+          Subscribe
+        </button>
+      </div>
+    </div>
+
+    <div class="dispatch-meta-row">
+      <div class="mode-radios" role="radiogroup" aria-label="Preferred reading format">
+        <span>Register:</span>
+        <label>
+          <input type="radio" name="preferredMode" value="technical" checked />
+          Institutional / Technical
+        </label>
+        <label>
+          <input type="radio" name="preferredMode" value="plain" />
+          Plain-English (when available)
+        </label>
+      </div>
+      <span>Double opt-in · One-click unsubscribe</span>
+    </div>
+
+    <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+  </form>
+</section>
+
+<style>
+  .dispatch-compact {
+    padding: 24px 0;
+    border-top: 2px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule);
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('form[data-ys-subscribe]').forEach(function (form) {
+      if (form.dataset.bound === '1') return;
+      form.dataset.bound = '1';
+      form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        var btn = form.querySelector('[data-submit-btn]');
+        var statusEl = form.querySelector('[data-form-status]');
+        var emailInput = form.querySelector('input[name="email"]');
+        var modeInput = form.querySelector('input[name="preferredMode"]:checked');
+        var sourceInput = form.querySelector('input[name="source"]');
+        var honeypotInput = form.querySelector('input[name="company_website"]');
+
+        if (!emailInput || !statusEl || !btn) return;
+        btn.disabled = true;
+        var origText = btn.textContent;
+        btn.textContent = 'Sending...';
+        statusEl.textContent = '';
+        statusEl.className = 'form-status';
+
+        try {
+          var res = await fetch('/api/subscribe', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              email: emailInput.value,
+              preferredMode: modeInput ? modeInput.value : 'technical',
+              source: sourceInput ? sourceInput.value : 'website',
+              company_website: honeypotInput ? honeypotInput.value : '',
+            }),
+          });
+          var data = await res.json();
+          if (res.ok && data.ok) {
+            statusEl.textContent = data.message || 'Check your inbox to confirm your subscription.';
+            statusEl.classList.add('is-success');
+            if (!data.alreadyActive) emailInput.value = '';
+          } else {
+            statusEl.textContent = data.error || 'Could not subscribe right now. Please try again.';
+            statusEl.classList.add('is-error');
+          }
+        } catch (err) {
+          statusEl.textContent = 'Network error. Please try again in a moment.';
+          statusEl.classList.add('is-error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = origText;
+        }
+      });
+    });
+  })();
+</script>

@@ -80,10 +80,9 @@ def get_edge_anchor(src: dict, dst: dict):
         # Target is cleanly above source
         if dx + 16 <= scx <= dx + dw - 16:
             return (scx, sy), (scx, dy + dh), "v"
-        # Diagonal upward (e.g., s5a -> s5b): exit side toward target, enter bottom of target
-        if dcx > scx:
-            return (sx + sw, scy), (dx + dw * 0.28, dy + dh), "L_hv"
-        return (sx, scy), (dx + dw * 0.72, dy + dh), "L_hv"
+        # Diagonal upward: route vertically up from top center of source into mid-corridor,
+        # then horizontally to bottom center of target so we never cut through horizontal neighbors
+        return (scx, sy), (dcx, dy + dh), "v"
 
     # Side-by-side horizontal routing
     if dcx >= scx:

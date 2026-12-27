@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SubscribeForm from '../components/SubscribeForm.astro';
+import { data } from '../lib/content';
+
+export const prerender = true;
+---
+
+<BaseLayout
+  title={`Editorial Mandate & Thesis | ${data.publication.name}`}
+  description={data.publication.description}
+  currentPath="/thesis"
+>
+  <div class="container">
+    <section class="swiss-section" style="border-bottom: 0;">
+      <aside class="section-rail">
+        <span class="kicker">Mandate / 03</span>
+        <div class="issue-numeral" style="font-size: 3.75rem; margin-bottom: 14px;">V</div>
+        <p>
+          Five structural pillars governing every edition, architecture diagram, and open-source
+          reference engine published under The Yield Stack.
+        </p>
+        <div class="meta-ledger">
+          <div class="meta-ledger-row">
+            <span>AUTHOR</span>
+            <strong>JOSHUA OLATUNJI</strong>
+          </div>
+          <div class="meta-ledger-row">
+            <span>FOCUS</span>
+            <strong>MACRO &amp; FINTECH</strong>
+          </div>
+          <div class="meta-ledger-row">
+            <span>LICENSE</span>
+            <strong>MIT OPEN SOURCE</strong>
+          </div>
+        </div>
+      </aside>
+
+      <div>
+        <header class="reader-head">
+          <span class="kicker">Editorial Mandate</span>
+          <h1 class="reader-title">{data.publication.name}</h1>
+          <p class="reader-subtitle">{data.publication.tagline}</p>
+        </header>
+
+        <div class="prose">
+          <p>
+            <strong>The Yield Stack</strong> is an independent macro-fintech research publication
+            and open-source knowledge base focused on the <strong>plumbing of capital</strong>:
+            sovereign settlement rails, central bank liquidity rules, project finance capital
+            stacks, downstream trade velocity, and software-enforceable corporate treasury controls.
+          </p>
+          <p>
+            Rather than repeating consumer fintech headlines or diplomatic talking points, every
+            edition dissects ledger mechanics, Cash Reserve Requirement (CRR) spreads, settlement
+            finality, and architectural constraints that determine how money actually moves and
+            compounds across Nigeria, Sub-Saharan Africa (AfCFTA), and South-South corridors.
+          </p>
+
+          <h2>Five Core Thesis Pillars</h2>
+          <ol>
+            <li>
+              <strong>Sovereign Rails &amp; Cross-Border Settlement:</strong> Moving beyond USD
+              correspondent surcharges and trapped currencies through PAPSS, NDB local-currency
+              financing, and dual-regime compliance gateways.
+            </li>
+            <li>
+              <strong>Merchant Banking vs. Investment Banking vs. Fintech Orchestration:</strong>
+              Mapping where SEC arrangers, 16% CRR CBN Merchant Banks, and B2B commercial sponsor
+              nodes each hold structural advantage.
+            </li>
+            <li>
+              <strong>Downstream Trade Finance &amp; Capital Velocity:</strong> Modeling how
+              self-liquidating instruments (BGs, DFFs, LPO/IDF, SBLCs, Back-to-Back LCs) turn thin
+              unit spreads into high annualized return on equity.
+            </li>
+            <li>
+              <strong>Programmable Verification &amp; Treasury Control:</strong> Replacing escrow
+              drag and manual spreadsheet discretion with mathematical invariants, hardware oracles,
+              and atomic repayment waterfalls.
+            </li>
+            <li>
+              <strong>Agentic Payments:</strong> Architecting deterministic settlement plumbing
+              (<code>x402</code>, Web Bot Auth, ACP, UCP) for machine-to-machine commerce.
+            </li>
+          </ol>
+
+          <h2>Open-Source Infrastructure</h2>
+          <p>
+            All editions, editable <code>.drawio</code> architecture diagrams, and source research
+            notes live in GitHub as a version-controlled repository alongside our reference Go
+            programmable treasury engine:
+          </p>
+          <ul>
+            <li>
+              <a href={data.publication.repoUrl} target="_blank" rel="noopener noreferrer">
+                OkayJosh/yield-stack
+              </a>{' '}
+              (Editorial archive and editable architecture diagrams)
+            </li>
+            <li>
+              <a href={data.publication.treasuryRepoUrl} target="_blank" rel="noopener noreferrer">
+                OkayJosh/corporate-treasury
+              </a>{' '}
+              (Reference programmable treasury control engine in Go, PostgreSQL, and Redis)
+            </li>
+          </ul>
+        </div>
+
+        <div style="margin-top: 44px;">
+          <SubscribeForm id="thesis-subscribe" compact={true} source="thesis-page" />
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

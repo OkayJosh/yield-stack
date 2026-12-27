@@ -8,3 +8,12 @@ Thumbs.db
 node_modules/
 opportunities_grants_jobs_crm.csv
 grants/
+site/dist/
+site/.astro/
+site/.cloudflare/
+site/.wrangler/
+site/.dev.vars
+site/.secrets.ci.json
+site/public/diagrams/
+site/src/data/editions.generated.json
+design-explorations/

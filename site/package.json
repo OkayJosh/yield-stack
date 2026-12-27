@@ -1,0 +1,31 @@
+{
+  "name": "yield-stack-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/sync-content.mjs",
+    "dev": "npm run sync && EMAIL_PROVIDER=console astro dev",
+    "build": "npm run sync && astro build",
+    "preview": "npm run build && cf deploy --prebuilt --dry-run",
+    "deploy": "npm run build && cf deploy --prebuilt --provision",
+    "deploy:dry-run": "npm run build && cf deploy --prebuilt --dry-run",
+    "db:migrate:local": "wrangler d1 migrations apply yield-stack-db --local -y",
+    "db:migrate:remote": "wrangler d1 migrations apply yield-stack-db --remote",
+    "broadcast": "node scripts/broadcast.mjs",
+    "cf-typegen": "wrangler types"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^15.0.0",
+    "@astrojs/rss": "^4.0.15",
+    "astro": "^7.5.3",
+    "csv-parse": "^5.6.0",
+    "marked": "^15.0.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260401.0",
+    "cf": "^1.4.0",
+    "typescript": "^5.8.2",
+    "wrangler": "^4.177.0"
+  }
+}

@@ -1,0 +1,212 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SubscribeForm from '../components/SubscribeForm.astro';
+import { data, formatDate, getAllEditions, getWebEditions } from '../lib/content';
+
+export const prerender = true;
+
+const webEditions = getWebEditions();
+const lead = webEditions[0];
+const otherWeb = webEditions.slice(1);
+const allEditions = getAllEditions();
+const upcomingFeatured = allEditions.find((e) => e.editionId === 'YS-10');
+const recentMonographs = [...otherWeb, ...(upcomingFeatured ? [upcomingFeatured] : [])];
+
+const leadNum = lead ? String(lead.numericId).padStart(3, '0') : '001';
+const leadFiguresCount = lead?.technical?.figures.length || 0;
+
+const macroStats =
+  lead?.heroMetrics && lead.heroMetrics.length > 0
+    ? lead.heroMetrics
+    : [
+        { label: 'Edition', value: lead?.editionId || 'YS-01', accent: true },
+        { label: 'Reading Time', value: `${lead?.technical?.readingTimeMinutes || 6} min`, accent: false },
+        { label: 'Diagrams', value: `${leadFiguresCount} Plates`, accent: false },
+        { label: 'Register', value: lead?.hasPlainEdition ? 'Dual' : 'Technical', accent: true },
+      ];
+---
+
+<BaseLayout
+  title={`${data.publication.name} | ${data.publication.tagline}`}
+  description={data.publication.description}
+  ogImage={lead?.coverImage || undefined}
+  currentPath="/"
+>
+  <div class="container">
+    {lead && (
+      <section class="swiss-spread">
+        <aside class="marginalia">
+          <div>
+            <span class="kicker">Issue / Monograph</span>
+            <div class="issue-numeral">{leadNum}</div>
+            <p class="marginalia-blurb">
+              Macro-fintech research dissecting capital plumbing, central bank liquidity, and
+              programmable treasury infrastructure.
+            </p>
+            <div class="meta-ledger">
+              <div class="meta-ledger-row">
+                <span>DATE</span>
+                <strong>{formatDate(lead.publishDate)}</strong>
+              </div>
+              <div class="meta-ledger-row">
+                <span>PILLAR</span>
+                <strong>{lead.pillar}</strong>
+              </div>
+              <div class="meta-ledger-row">
+                <span>LENGTH</span>
+                <strong>
+                  {lead.technical?.readingTimeMinutes || 8} MIN
+                  {lead.plain ? ` / ${lead.plain.readingTimeMinutes} MIN` : ''}
+                </strong>
+              </div>
+              <div class="meta-ledger-row">
+                <span>FIGURES</span>
+                <strong>{leadFiguresCount} .DRAWIO / 2X PNG</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="marginalia-foot">
+            Dual register: every major issue ships in Institutional and Plain-English editions.
+          </div>
+        </aside>
+
+        <div class="hero-main">
+          <span class="kicker" style="margin-bottom: 10px;">
+            {lead.editionId} · {lead.pillar} · {formatDate(lead.publishDate)}
+          </span>
+          <h1 class="swiss-h1">
+            <a href={`/editions/${lead.slug}`}>{lead.title}</a>
+          </h1>
+          <p class="swiss-lead">{lead.keyThesis}</p>
+
+          <div class="swiss-actions">
+            <a class="btn-ink" href={`/editions/${lead.slug}`}>
+              Read Issue {leadNum} &rarr;
+            </a>
+            {lead.hasPlainEdition && (
+              <a class="link-vermilion" href={`/editions/${lead.slug}?mode=plain`}>
+                Read Plain-English Edition
+              </a>
+            )}
+          </div>
+
+          <div class="hero-media-grid">
+            {lead.coverImage && (
+              <a class="framed-plate" href={`/editions/${lead.slug}`}>
+                <img
+                  src={lead.coverImage}
+                  alt={lead.title}
+                  width="1280"
+                  height="720"
+                />
+              </a>
+            )}
+
+            <div class="stat-rail" aria-label="Lead dossier benchmarks">
+              {macroStats.map((s) => (
+                <div class="stat-row">
+                  <span class="stat-label">{s.label}</span>
+                  <span class={s.accent ? 'stat-val is-accent' : 'stat-val'}>{s.value}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    )}
+
+    <SubscribeForm id="subscribe" source="home-strip" />
+
+    <section class="swiss-section">
+      <aside class="section-rail">
+        <h2>Recent Monographs</h2>
+        <p>
+          Every published web edition includes editable <code>.drawio</code> system diagrams,
+          financial spread tables, and glossary references.
+        </p>
+        <a class="link-vermilion" href="/archive">
+          Full Ledger ({allEditions.length}) &rarr;
+        </a>
+      </aside>
+
+      <div>
+        {recentMonographs.map((ed) => (
+          <article class="monograph-row">
+            <div class="monograph-id">{ed.editionId}</div>
+            <div>
+              <h3 class="monograph-title">
+                {ed.hasWebEdition ? (
+                  <a href={`/editions/${ed.slug}`}>{ed.title}</a>
+                ) : (
+                  <span>{ed.title}</span>
+                )}
+              </h3>
+              <p class="monograph-desc">{ed.keyThesis}</p>
+              <div class="monograph-meta">
+                <span>{formatDate(ed.publishDate)}</span>
+                <span>{ed.pillar}</span>
+                {ed.technical && <span>{ed.technical.readingTimeMinutes} min read</span>}
+                {ed.hasPlainEdition && (
+                  <a href={`/editions/${ed.slug}?mode=plain`}>Plain-English</a>
+                )}
+              </div>
+            </div>
+
+            {ed.coverImage ? (
+              <a class="monograph-thumb" href={`/editions/${ed.slug}`}>
+                <img src={ed.coverImage} alt={ed.title} decoding="async" />
+              </a>
+            ) : (
+              <div class="status-box">
+                Status: {ed.status}
+                <br />
+                <br />
+                Open-Source Repo:
+                <br />
+                OkayJosh/corporate-treasury
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="swiss-section" style="border-bottom: 0;">
+      <aside class="section-rail">
+        <h2>Master Register</h2>
+        <p>
+          Complete chronological catalog across Sovereign Rails, Merchant Custody, Trade Velocity,
+          and Agentic Payments.
+        </p>
+        <a class="link-vermilion" href="/archive">Filter &amp; Search All &rarr;</a>
+      </aside>
+
+      <div>
+        {allEditions.slice(0, 8).map((ed) => (
+          <div class="ledger-row">
+            <div class="monograph-id" style="padding-top: 2px;">{ed.editionId}</div>
+            <div>
+              <h3 class="ledger-title">
+                {ed.hasWebEdition ? (
+                  <a href={`/editions/${ed.slug}`}>{ed.title}</a>
+                ) : (
+                  <span>{ed.title}</span>
+                )}
+              </h3>
+              <p class="ledger-thesis">{ed.keyThesis}</p>
+            </div>
+            <div class="ledger-pillar">{ed.pillar}</div>
+            <div class="ledger-state">
+              {ed.hasWebEdition ? (
+                <a href={`/editions/${ed.slug}`}>Read &rarr;</a>
+              ) : (
+                <span>{ed.status}</span>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

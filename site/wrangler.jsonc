@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "yield-stack",
+  "main": "@astrojs/cloudflare/entrypoints/server",
+  "compatibility_date": "2026-04-11",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    "SITE_URL": "https://yieldstack.workers.dev",
+    "SITE_NAME": "The Yield Stack",
+    "EMAIL_PROVIDER": "zeptomail",
+    "ZEPTOMAIL_API_URL": "https://api.zeptomail.com/v1.1/email",
+    "ZEPTOMAIL_FROM_EMAIL": "newsletter@yourdomain.com",
+    "ZEPTOMAIL_FROM_NAME": "Joshua Olatunji | The Yield Stack"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "yield-stack-db",
+      "database_id": "yield-stack-local-db",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}

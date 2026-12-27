@@ -1,0 +1,49 @@
+---
+import { env } from 'cloudflare:workers';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { unsubscribeByToken } from '../lib/subscribers';
+
+export const prerender = false;
+
+const token = Astro.url.searchParams.get('token') || '';
+let state: 'done' | 'invalid' = 'invalid';
+let emailAddress = '';
+
+if (token && env.DB) {
+  const unsub = await unsubscribeByToken(env.DB, token);
+  if (unsub) {
+    state = 'done';
+    emailAddress = unsub.email;
+  }
+}
+---
+
+<BaseLayout title="Unsubscribe | The Yield Stack" currentPath="/unsubscribe">
+  <div class="container">
+    <div class="status-panel">
+      {state === 'done' ? (
+        <>
+          <span class="kicker">Unsubscribed</span>
+          <h1>You have been removed from the dispatch</h1>
+          <p style="color: var(--ink-secondary); margin: 0 0 24px;">
+            <strong>{emailAddress}</strong> will no longer receive email dispatches. Every
+            monograph remains freely accessible on the web and via RSS.
+          </p>
+          <div class="swiss-actions" style="margin-bottom: 0;">
+            <a class="btn-ink" href="/">Return to Front Page</a>
+            <a class="link-vermilion" href="/rss.xml">Subscribe via RSS</a>
+          </div>
+        </>
+      ) : (
+        <>
+          <span class="kicker">Token Not Found</span>
+          <h1>Unsubscribe link not recognized</h1>
+          <p style="color: var(--ink-secondary); margin: 0 0 24px;">
+            We could not match that unsubscribe token to a subscriber record.
+          </p>
+          <a class="btn-ink" href="/">Return Home</a>
+        </>
+      )}
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,22 @@
+# Copy this file to .dev.vars for local wrangler / astro dev testing.
+# Never commit .dev.vars to git!
+
+# "console" logs emails locally in your terminal; switch to "zeptomail" to send real mail.
+EMAIL_PROVIDER=console
+
+# Your ZeptoMail Send Mail Token (from ZeptoMail -> Mail Agents -> SMTP/API)
+# Value can be with or without the "Zoho-enczapikey " prefix.
+ZEPTOMAIL_TOKEN=Zoho-enczapikey_REPLACE_ME
+
+# Regional ZeptoMail API endpoint:
+# US: https://api.zeptomail.com/v1.1/email
+# EU: https://api.zeptomail.eu/v1.1/email
+# IN: https://api.zeptomail.in/v1.1/email
+ZEPTOMAIL_API_URL=https://api.zeptomail.com/v1.1/email
+
+ZEPTOMAIL_FROM_EMAIL=newsletter@yourdomain.com
+ZEPTOMAIL_FROM_NAME=Joshua Olatunji | The Yield Stack
+SITE_URL=http://localhost:4321
+
+# Secret bearer token used by `npm run broadcast` to trigger /api/admin/send
+ADMIN_API_KEY=dev-local-admin-secret-change-me

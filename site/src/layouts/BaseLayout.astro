@@ -1,0 +1,151 @@
+---
+import '../styles/global.css';
+import { data } from '../lib/content';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  currentPath?: string;
+}
+
+const {
+  title = `${data.publication.name} | Macro-Fintech Research & Capital Plumbing`,
+  description = data.publication.description,
+  ogImage,
+  currentPath = '/',
+} = Astro.props;
+
+const siteOrigin = (Astro.site?.toString() || 'https://yieldstack.workers.dev').replace(/\/$/, '');
+const canonicalUrl = `${siteOrigin}${currentPath}`;
+const fullOgImage = ogImage ? `${siteOrigin}${ogImage}` : undefined;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${data.publication.name} RSS Feed`}
+      href="/rss.xml"
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={data.publication.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    {fullOgImage && <meta property="og:image" content={fullOgImage} />}
+    <meta name="twitter:card" content={fullOgImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {fullOgImage && <meta name="twitter:image" content={fullOgImage} />}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('ys-theme');
+          if (saved === 'dark' || saved === 'light') {
+            document.documentElement.dataset.theme = saved;
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="swiss-header">
+      <div class="container">
+        <div class="swiss-header-inner">
+          <div class="brand-row">
+            <a class="wordmark" href="/">
+              The Yield Stack<span class="wordmark-dot">.</span>
+            </a>
+            <button type="button" class="theme-btn mobile-theme-btn" data-theme-toggle aria-label="Toggle reading mode">
+              Ink Mode
+            </button>
+          </div>
+
+          <nav class="nav-swiss" aria-label="Primary navigation">
+            <a href="/" aria-current={currentPath === '/' ? 'page' : undefined}>01 Editions</a>
+            <a href="/archive" aria-current={currentPath === '/archive' ? 'page' : undefined}>
+              02 Ledger ({data.stats.totalCatalogEditions})
+            </a>
+            <a href="/thesis" aria-current={currentPath === '/thesis' ? 'page' : undefined}>
+              03 Thesis
+            </a>
+            <a href="/rss.xml">04 RSS</a>
+          </nav>
+
+          <div class="header-right">
+            <span>Lagos</span>
+            <button type="button" class="theme-btn" data-theme-toggle aria-label="Toggle reading mode">
+              Ink Mode
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <footer class="swiss-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <div class="wordmark" style="font-size: 0.95rem;">
+            The Yield Stack<span class="wordmark-dot">.</span>
+          </div>
+          <div>
+            {data.publication.tagline}.
+          </div>
+          <div class="footer-links">
+            <a href="/archive">Ledger</a>
+            <a href="/thesis">Thesis</a>
+            <a href="/rss.xml">RSS</a>
+            <a href={data.publication.repoUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        var btns = document.querySelectorAll('[data-theme-toggle]');
+        if (!btns.length) return;
+        function syncLabels() {
+          var isDark = document.documentElement.dataset.theme === 'dark';
+          btns.forEach(function (b) {
+            b.textContent = isDark ? 'Paper Mode' : 'Ink Mode';
+          });
+        }
+        syncLabels();
+        btns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+            document.documentElement.dataset.theme = next;
+            try {
+              localStorage.setItem('ys-theme', next);
+            } catch (e) {}
+            syncLabels();
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

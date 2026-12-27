@@ -1,0 +1,95 @@
+name: Deploy The Yield Stack (Cloudflare Workers)
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "articles/**"
+      - "yield_stack_editorial_crm.csv"
+      - "site/**"
+      - ".github/workflows/deploy.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "articles/**"
+      - "yield_stack_editorial_crm.csv"
+      - "site/**"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: yield-stack-deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    name: Build & Deploy Yield Stack
+    defaults:
+      run:
+        working-directory: site
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: site/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build newsletter (sync articles + Astro Cloudflare bundle)
+        run: npm run build
+        env:
+          CI: "true"
+          CUSTOM_DOMAIN: ${{ vars.CUSTOM_DOMAIN }}
+          SITE_URL: ${{ vars.SITE_URL }}
+          CLOUDFLARE_D1_DATABASE_ID: ${{ vars.CLOUDFLARE_D1_DATABASE_ID }}
+          EMAIL_PROVIDER: ${{ vars.EMAIL_PROVIDER || 'zeptomail' }}
+          ZEPTOMAIL_API_URL: ${{ vars.ZEPTOMAIL_API_URL || 'https://api.zeptomail.com/v1.1/email' }}
+          ZEPTOMAIL_FROM_EMAIL: ${{ vars.ZEPTOMAIL_FROM_EMAIL || 'newsletter@yourdomain.com' }}
+          ZEPTOMAIL_FROM_NAME: ${{ vars.ZEPTOMAIL_FROM_NAME || 'Joshua Olatunji | The Yield Stack' }}
+
+      - name: Dry-run check on Pull Requests
+        if: github.event_name == 'pull_request'
+        run: npx cf deploy --prebuilt --dry-run
+        env:
+          CI: "true"
+
+      - name: Deploy to Cloudflare Workers + D1
+        if: github.event_name != 'pull_request'
+        env:
+          CI: "true"
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          ZEPTOMAIL_TOKEN: ${{ secrets.ZEPTOMAIL_TOKEN }}
+          ADMIN_API_KEY: ${{ secrets.ADMIN_API_KEY }}
+          CUSTOM_DOMAIN: ${{ vars.CUSTOM_DOMAIN }}
+          SITE_URL: ${{ vars.SITE_URL }}
+          CLOUDFLARE_D1_DATABASE_ID: ${{ vars.CLOUDFLARE_D1_DATABASE_ID }}
+        run: |
+          SECRET_ARGS=()
+          node -e '
+            const fs = require("node:fs");
+            const secrets = {};
+            if (process.env.ZEPTOMAIL_TOKEN) secrets.ZEPTOMAIL_TOKEN = process.env.ZEPTOMAIL_TOKEN;
+            if (process.env.ADMIN_API_KEY) secrets.ADMIN_API_KEY = process.env.ADMIN_API_KEY;
+            if (Object.keys(secrets).length > 0) {
+              fs.writeFileSync(".secrets.ci.json", JSON.stringify(secrets), { mode: 0o600 });
+            }
+          '
+          if [ -f .secrets.ci.json ]; then
+            SECRET_ARGS+=(--secrets-file .secrets.ci.json)
+          fi
+          npx cf deploy --prebuilt --provision --force "${SECRET_ARGS[@]}"
+
+      - name: Clean up temporary secrets file
+        if: always()
+        run: rm -f .secrets.ci.json
